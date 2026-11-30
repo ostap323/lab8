@@ -31,6 +31,10 @@
     
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CDN стилі: Swiper.js v11 та Fancybox v5 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
 </head>
 <body class="bg-[#0D0F12] text-[#F5F7FA] font-['Plus_Jakarta_Sans',sans-serif] antialiased">
 
@@ -43,10 +47,10 @@
             </a>
 
             <!-- Navigation Desktop -->
-            <nav class="hidden md:flex items-center gap-8">
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8">
                 <a href="#catalog" class="text-sm font-medium text-[#A0AAB5] hover:text-[#D4AF37] transition-colors">Автопарк</a>
-                <a href="#services" class="text-sm font-medium text-[#A0AAB5] hover:text-[#D4AF37] transition-colors">Послуги</a>
-                <a href="#video-review" class="text-sm font-medium text-[#A0AAB5] hover:text-[#D4AF37] transition-colors">Динаміка</a>
+                <a href="#gallery" class="text-sm font-medium text-[#A0AAB5] hover:text-[#D4AF37] transition-colors">Галерея</a>
+                <a href="#reviews" class="text-sm font-medium text-[#A0AAB5] hover:text-[#D4AF37] transition-colors">Відгуки</a>
                 <a href="#calculator" class="text-sm font-medium text-[#A0AAB5] hover:text-[#D4AF37] transition-colors">Калькулятор</a>
                 <a href="#contacts" class="text-sm font-medium text-[#A0AAB5] hover:text-[#D4AF37] transition-colors">Контакти</a>
                 <a href="#contact-form" class="text-sm font-medium text-gray-300 hover:text-[#D4AF37] transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded">Залишити заявку</a>
@@ -77,6 +81,10 @@
                     <h1 class="text-3xl md:text-5xl font-extrabold leading-tight text-white mb-4">
                         Кермуй мрією: оренда екзотичних авто від 1 години
                     </h1>
+                    <!-- Динамічний текст Typed.js -->
+                    <p class="text-[#D4AF37] font-semibold text-base md:text-xl mb-4 min-h-[28px]">
+                        <span id="typed-text"></span>
+                    </p>
                     <p class="text-[#A0AAB5] text-base md:text-lg mb-8 leading-relaxed">
                         Обирай Ferrari, Lamborghini чи Porsche під свою подію: від ефектних фотосесій та зйомок кліпів до безкомпромісного драйву на вікенд.
                     </p>
@@ -135,7 +143,6 @@
                 </h2>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    
                     <!-- Card 1: Lamborghini -->
                     <article class="flex flex-col bg-[#1E2228] rounded-xl border border-[#2A2F37] overflow-hidden hover:border-[#D4AF37] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                         <div class="relative h-52 bg-[#15181C]">
@@ -261,7 +268,123 @@
                             </div>
                         </div>
                     </article>
+                </div>
+            </div>
+        </section>
 
+        <!-- ==================== GALLERY SECTION (FANCYBOX v5) ==================== -->
+        <section id="gallery" class="py-16 md:py-24 bg-[#0D0F12] border-t border-[#2A2F37]">
+            <div class="mx-auto max-w-[1200px] px-4">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase text-[#D4AF37] tracking-wider">Візуальна естетика</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-white mt-2">Галерея автопарку Lux Rent</h2>
+                    <p class="text-[#A0AAB5] text-sm mt-3">Натисніть на будь-яке фото для повноекранного перегляду та масштабування</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <a href="assets/images/lambo.jpeg" data-fancybox="lux-gallery" data-caption="Lamborghini Huracán Evo — 640 к.с., 0–100 км/год за 2.9 с" class="group overflow-hidden rounded-2xl border border-[#2A2F37] bg-[#1E2228] block">
+                        <img src="assets/images/lambo.jpeg" alt="Lamborghini Huracán Evo" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300 cursor-zoom-in" />
+                    </a>
+
+                    <a href="assets/images/ferrari.jpg" data-fancybox="lux-gallery" data-caption="Ferrari F8 Tributo — 720 к.с., італійська класика треку" class="group overflow-hidden rounded-2xl border border-[#2A2F37] bg-[#1E2228] block">
+                        <img src="assets/images/ferrari.jpg" alt="Ferrari F8 Tributo" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300 cursor-zoom-in" />
+                    </a>
+
+                    <a href="assets/images/porsche.webp" data-fancybox="lux-gallery" data-caption="Porsche 911 GT3 RS — максимальна аеродинаміка та керованість" class="group overflow-hidden rounded-2xl border border-[#2A2F37] bg-[#1E2228] block">
+                        <img src="assets/images/porsche.webp" alt="Porsche 911 GT3 RS" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300 cursor-zoom-in" />
+                    </a>
+
+                    <a href="assets/images/mclaren.webp" data-fancybox="lux-gallery" data-caption="McLaren 720S Spider — відкритий верх та 720 к.с." class="group overflow-hidden rounded-2xl border border-[#2A2F37] bg-[#1E2228] block">
+                        <img src="assets/images/mclaren.webp" alt="McLaren 720S Spider" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300 cursor-zoom-in" />
+                    </a>
+
+                    <a href="assets/images/rolls.png" data-fancybox="lux-gallery" data-caption="Rolls-Royce Ghost Extended — безкомпромісний VIP-комфорт" class="group overflow-hidden rounded-2xl border border-[#2A2F37] bg-[#1E2228] block">
+                        <img src="assets/images/rolls.png" alt="Rolls-Royce Ghost Extended" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300 cursor-zoom-in" />
+                    </a>
+
+                    <a href="assets/images/aston.jfif" data-fancybox="lux-gallery" data-caption="Aston Martin DB11 V12 — британська елегантність" class="group overflow-hidden rounded-2xl border border-[#2A2F37] bg-[#1E2228] block">
+                        <img src="assets/images/aston.jfif" alt="Aston Martin DB11 V12" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300 cursor-zoom-in" />
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== REVIEWS SLIDER SECTION (SWIPER.JS v11) ==================== -->
+        <section id="reviews" class="py-16 md:py-24 bg-[#1E2228]/40 border-t border-[#2A2F37]">
+            <div class="mx-auto max-w-[1200px] px-4">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase text-[#D4AF37] tracking-wider">Довіра клієнтів</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-white mt-2">Відгуки водіїв Lux Rent</h2>
+                    <p class="text-[#A0AAB5] text-sm mt-3">Реальні враження від оренди суперкарів у Львові</p>
+                </div>
+
+                <div class="swiper reviews-swiper pb-12">
+                    <div class="swiper-wrapper">
+                        <!-- Слайд 1 -->
+                        <div class="swiper-slide h-auto bg-[#1E2228] p-7 rounded-2xl border border-[#2A2F37] flex flex-col justify-between">
+                            <div>
+                                <div class="text-[#D4AF37] text-sm mb-3">★★★★★</div>
+                                <p class="text-[#A0AAB5] text-sm italic mb-6">«Орендував Lamborghini Huracán на вікенд у Львові. Подача авто точно вчасно, чистий салон і жодних прихованих платежів.»</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Максим Ковальчук</h4>
+                                <p class="text-xs text-[#D4AF37]">Підприємець</p>
+                            </div>
+                        </div>
+
+                        <!-- Слайд 2 -->
+                        <div class="swiper-slide h-auto bg-[#1E2228] p-7 rounded-2xl border border-[#2A2F37] flex flex-col justify-between">
+                            <div>
+                                <div class="text-[#D4AF37] text-sm mb-3">★★★★★</div>
+                                <p class="text-[#A0AAB5] text-sm italic mb-6">«Брали Ferrari F8 Tributo для комерційної фотосесії. Авто виглядає бездоганно, а оформлення зайняло всього 10 хвилин.»</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Софія Мельник</h4>
+                                <p class="text-xs text-[#D4AF37]">Арт-директорка</p>
+                            </div>
+                        </div>
+
+                        <!-- Слайд 3 -->
+                        <div class="swiper-slide h-auto bg-[#1E2228] p-7 rounded-2xl border border-[#2A2F37] flex flex-col justify-between">
+                            <div>
+                                <div class="text-[#D4AF37] text-sm mb-3">★★★★★</div>
+                                <p class="text-[#A0AAB5] text-sm italic mb-6">«Неймовірні емоції від Porsche 911 GT3 RS. Дуже зручний калькулятор на сайті — фінальна сума повністю збіглася з розрахунком.»</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Тарас Савченко</h4>
+                                <p class="text-xs text-[#D4AF37]">IT-архітектор</p>
+                            </div>
+                        </div>
+
+                        <!-- Слайд 4 -->
+                        <div class="swiper-slide h-auto bg-[#1E2228] p-7 rounded-2xl border border-[#2A2F37] flex flex-col justify-between">
+                            <div>
+                                <div class="text-[#D4AF37] text-sm mb-3">★★★★★</div>
+                                <p class="text-[#A0AAB5] text-sm italic mb-6">«Замовляли Rolls-Royce Ghost на весільний кортеж. Преміальний сервіс, ідеальна тиша в салоні та ввічливий консьєрж 24/7.»</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Олена та Андрій</h4>
+                                <p class="text-xs text-[#D4AF37]">Клієнти VIP-сервісу</p>
+                            </div>
+                        </div>
+
+                        <!-- Слайд 5 -->
+                        <div class="swiper-slide h-auto bg-[#1E2228] p-7 rounded-2xl border border-[#2A2F37] flex flex-col justify-between">
+                            <div>
+                                <div class="text-[#D4AF37] text-sm mb-3">★★★★★</div>
+                                <p class="text-[#A0AAB5] text-sm italic mb-6">«Aston Martin DB11 — це чисте мистецтво. Вже втретє звертаюся до Lux Rent, завжди бездоганний технічний стан автомобілів.»</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Денис Романенко</h4>
+                                <p class="text-xs text-[#D4AF37]">Інвестор</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Пагінація та кнопки навігації -->
+                    <div class="swiper-pagination"></div>
+                    <div class="swiper-button-prev !text-[#D4AF37]"></div>
+                    <div class="swiper-button-next !text-[#D4AF37]"></div>
                 </div>
             </div>
         </section>
@@ -279,7 +402,7 @@
                     </p>
                 </div>
 
-                <!-- Responsive YouTube Embed Container  -->
+                <!-- Responsive YouTube Embed Container -->
                 <div class="max-w-4xl mx-auto overflow-hidden rounded-2xl border border-[#2A2F37] shadow-2xl bg-[#1E2228]">
                     <div class="relative w-full aspect-video">
                         <iframe 
@@ -440,159 +563,158 @@
             </div>
         </section>
 
-<!-- Секція зворотного зв'язку Lux Rent -->
-<section id="contact-form" class="py-16 px-4 sm:px-6 lg:px-8 bg-[#0D0F12] text-white border-t border-white/10">
-  <div class="max-w-3xl mx-auto">
-    <div class="text-center mb-10">
-      <span class="text-xs uppercase tracking-widest text-[#D4AF37] font-semibold">Персональний консьєрж 24/7</span>
-      <h2 class="text-3xl sm:text-4xl font-bold mt-2">Зв'язатися з менеджером Lux Rent</h2>
-      <p class="text-gray-400 mt-3 text-sm sm:text-base">
-        Залиште заявку для індивідуального підбору суперкара або уточнення умов оренди у Львові.
-      </p>
-    </div>
+        <!-- ==================== FEEDBACK FORM SECTION ==================== -->
+        <section id="contact-form" class="py-16 px-4 sm:px-6 lg:px-8 bg-[#0D0F12] text-white border-t border-white/10">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-10">
+                    <span class="text-xs uppercase tracking-widest text-[#D4AF37] font-semibold">Персональний консьєрж 24/7</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-2">Зв'язатися з менеджером Lux Rent</h2>
+                    <p class="text-gray-400 mt-3 text-sm sm:text-base">
+                        Залиште заявку для індивідуального підбору суперкара або уточнення умов оренди у Львові.
+                    </p>
+                </div>
 
-    <form id="feedbackForm" novalidate class="bg-[#16191E] p-6 sm:p-8 rounded-2xl border border-white/10 shadow-2xl space-y-6">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Поле: Ім'я -->
-        <div>
-          <label for="username" class="block text-sm font-medium text-gray-200 mb-2">
-            Ваше ім'я <span class="text-[#D4AF37]" aria-hidden="true">*</span>
-          </label>
-          <input
-            type="text"
-            id="username"
-            name="username"
-            autocomplete="name"
-            required
-            aria-required="true"
-            aria-invalid="false"
-            aria-describedby="usernameError"
-            placeholder="Наприклад: Олена"
-            class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#0D0F12] border border-gray-700 text-white placeholder-gray-500 transition duration-200 hover:border-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
-          />
-          <p id="usernameError" role="alert" class="hidden mt-2 text-xs text-red-400"></p>
+                <form id="feedbackForm" novalidate class="bg-[#16191E] p-6 sm:p-8 rounded-2xl border border-white/10 shadow-2xl space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Поле: Ім'я -->
+                        <div>
+                            <label for="username" class="block text-sm font-medium text-gray-200 mb-2">
+                                Ваше ім'я <span class="text-[#D4AF37]" aria-hidden="true">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                autocomplete="name"
+                                required
+                                aria-required="true"
+                                aria-invalid="false"
+                                aria-describedby="usernameError"
+                                placeholder="Наприклад: Олена"
+                                class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#0D0F12] border border-gray-700 text-white placeholder-gray-500 transition duration-200 hover:border-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+                            />
+                            <p id="usernameError" role="alert" class="hidden mt-2 text-xs text-red-400"></p>
+                        </div>
+
+                        <!-- Поле: Емейл -->
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-200 mb-2">
+                                Електронна пошта <span class="text-[#D4AF37]" aria-hidden="true">*</span>
+                            </label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                autocomplete="email"
+                                required
+                                aria-required="true"
+                                aria-invalid="false"
+                                aria-describedby="emailError"
+                                placeholder="client@example.com"
+                                class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#0D0F12] border border-gray-700 text-white placeholder-gray-500 transition duration-200 hover:border-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+                            />
+                            <p id="emailError" role="alert" class="hidden mt-2 text-xs text-red-400"></p>
+                        </div>
+
+                        <!-- Поле: Телефон -->
+                        <div class="md:col-span-2">
+                            <label for="phone" class="block text-sm font-medium text-gray-200 mb-2">
+                                Номер телефону <span class="text-[#D4AF37]" aria-hidden="true">*</span>
+                            </label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                autocomplete="tel"
+                                inputmode="tel"
+                                required
+                                aria-required="true"
+                                aria-invalid="false"
+                                aria-describedby="phoneHint phoneError"
+                                placeholder="+380501234567"
+                                class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#0D0F12] border border-gray-700 text-white placeholder-gray-500 transition duration-200 hover:border-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+                            />
+                            <p id="phoneHint" class="mt-1.5 text-xs text-gray-500">Формат: +380XXXXXXXXX (без пробілів та дефісів)</p>
+                            <p id="phoneError" role="alert" class="hidden mt-1 text-xs text-red-400"></p>
+                        </div>
+                    </div>
+
+                    <!-- Поле: Повідомлення -->
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-200 mb-2">
+                            Повідомлення або побажання щодо авто <span class="text-[#D4AF37]" aria-hidden="true">*</span>
+                        </label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="4"
+                            required
+                            aria-required="true"
+                            aria-invalid="false"
+                            aria-describedby="messageError"
+                            placeholder="Вкажіть бажану модель суперкара, дати оренди або додаткові запитання..."
+                            class="w-full px-4 py-3 rounded-xl bg-[#0D0F12] border border-gray-700 text-white placeholder-gray-500 transition duration-200 hover:border-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+                        ></textarea>
+                        <p id="messageError" role="alert" class="hidden mt-2 text-xs text-red-400"></p>
+                    </div>
+
+                    <!-- Чекбокс згоди -->
+                    <div>
+                        <div class="flex items-start gap-3">
+                            <input
+                                type="checkbox"
+                                id="agreement"
+                                name="agreement"
+                                required
+                                aria-required="true"
+                                aria-invalid="false"
+                                aria-describedby="agreementError"
+                                class="mt-1 h-5 w-5 rounded border-gray-600 bg-[#0D0F12] text-[#D4AF37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] cursor-pointer"
+                            />
+                            <label for="agreement" class="text-sm text-gray-300 leading-snug cursor-pointer select-none">
+                                Я погоджуюся з політикою конфіденційності та даю згоду на обробку персональних даних.
+                            </label>
+                        </div>
+                        <p id="agreementError" role="alert" class="hidden mt-2 text-xs text-red-400"></p>
+                    </div>
+
+                    <!-- Кнопка надсилання -->
+                    <button
+                        type="submit"
+                        class="w-full min-h-[50px] px-6 py-3.5 rounded-xl bg-[#D4AF37] text-[#0D0F12] font-bold text-base tracking-wide transition duration-200 hover:bg-[#e5c249] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#16191E] focus-visible:ring-[#D4AF37] cursor-pointer"
+                    >
+                        Надіслати заявку
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Доступне модальне вікно підтвердження -->
+        <div
+            id="successModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modalTitle"
+            aria-describedby="modalDesc"
+            class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+        >
+            <div class="bg-[#16191E] border border-[#D4AF37]/40 rounded-2xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-green-500/15 border border-green-500 flex items-center justify-center text-green-400 text-2xl font-bold" aria-hidden="true">
+                    ✓
+                </div>
+                <h3 id="modalTitle" class="text-xl font-bold text-white">Заявку успішно перевірено!</h3>
+                <p id="modalDesc" class="text-gray-300 text-sm mt-3 leading-relaxed">
+                    Форма успішно пройшла клієнтську валідацію. Демонстрація успішного надсилання заявки для оренди авто у «Lux Rent».
+                </p>
+                <button
+                    type="button"
+                    id="closeModalBtn"
+                    class="mt-6 w-full min-h-[46px] px-5 py-2.5 rounded-xl bg-[#D4AF37] text-[#0D0F12] font-semibold transition hover:bg-[#e5c249] focus:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
+                >
+                    Закрити
+                </button>
+            </div>
         </div>
-
-        <!-- Поле: Емейл -->
-        <div>
-          <label for="email" class="block text-sm font-medium text-gray-200 mb-2">
-            Електронна пошта <span class="text-[#D4AF37]" aria-hidden="true">*</span>
-          </label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            autocomplete="email"
-            required
-            aria-required="true"
-            aria-invalid="false"
-            aria-describedby="emailError"
-            placeholder="client@example.com"
-            class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#0D0F12] border border-gray-700 text-white placeholder-gray-500 transition duration-200 hover:border-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
-          />
-          <p id="emailError" role="alert" class="hidden mt-2 text-xs text-red-400"></p>
-        </div>
-
-        <!-- Поле: Телефон -->
-        <div class="md:col-span-2">
-          <label for="phone" class="block text-sm font-medium text-gray-200 mb-2">
-            Номер телефону <span class="text-[#D4AF37]" aria-hidden="true">*</span>
-          </label>
-          <input
-            type="tel"
-            id="phone"
-            name="phone"
-            autocomplete="tel"
-            inputmode="tel"
-            required
-            aria-required="true"
-            aria-invalid="false"
-            aria-describedby="phoneHint phoneError"
-            placeholder="+380501234567"
-            class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#0D0F12] border border-gray-700 text-white placeholder-gray-500 transition duration-200 hover:border-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
-          />
-          <p id="phoneHint" class="mt-1.5 text-xs text-gray-500">Формат: +380XXXXXXXXX (без пробілів та дефісів)</p>
-          <p id="phoneError" role="alert" class="hidden mt-1 text-xs text-red-400"></p>
-        </div>
-      </div>
-
-      <!-- Поле: Повідомлення -->
-      <div>
-        <label for="message" class="block text-sm font-medium text-gray-200 mb-2">
-          Повідомлення або побажання щодо авто <span class="text-[#D4AF37]" aria-hidden="true">*</span>
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          rows="4"
-          required
-          aria-required="true"
-          aria-invalid="false"
-          aria-describedby="messageError"
-          placeholder="Вкажіть бажану модель суперкара, дати оренди або додаткові запитання..."
-          class="w-full px-4 py-3 rounded-xl bg-[#0D0F12] border border-gray-700 text-white placeholder-gray-500 transition duration-200 hover:border-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
-        ></textarea>
-        <p id="messageError" role="alert" class="hidden mt-2 text-xs text-red-400"></p>
-      </div>
-
-      <!-- Чекбокс згоди -->
-      <div>
-        <div class="flex items-start gap-3">
-          <input
-            type="checkbox"
-            id="agreement"
-            name="agreement"
-            required
-            aria-required="true"
-            aria-invalid="false"
-            aria-describedby="agreementError"
-            class="mt-1 h-5 w-5 rounded border-gray-600 bg-[#0D0F12] text-[#D4AF37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] cursor-pointer"
-          />
-          <label for="agreement" class="text-sm text-gray-300 leading-snug cursor-pointer select-none">
-            Я погоджуюся з політикою конфіденційності та даю згоду на обробку персональних даних.
-          </label>
-        </div>
-        <p id="agreementError" role="alert" class="hidden mt-2 text-xs text-red-400"></p>
-      </div>
-
-      <!-- Кнопка надсилання -->
-      <button
-        type="submit"
-        class="w-full min-h-[50px] px-6 py-3.5 rounded-xl bg-[#D4AF37] text-[#0D0F12] font-bold text-base tracking-wide transition duration-200 hover:bg-[#e5c249] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#16191E] focus-visible:ring-[#D4AF37] cursor-pointer"
-      >
-        Надіслати заявку
-      </button>
-    </form>
-  </div>
-</section>
-
-<!-- Доступне модальне вікно підтвердження -->
-<div
-  id="successModal"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="modalTitle"
-  aria-describedby="modalDesc"
-  class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
->
-  <div class="bg-[#16191E] border border-[#D4AF37]/40 rounded-2xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl">
-    <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-green-500/15 border border-green-500 flex items-center justify-center text-green-400 text-2xl font-bold" aria-hidden="true">
-      ✓
-    </div>
-    <h3 id="modalTitle" class="text-xl font-bold text-white">Заявку успішно перевірено!</h3>
-    <p id="modalDesc" class="text-gray-300 text-sm mt-3 leading-relaxed">
-      Форма успішно пройшла клієнтську валідацію. Демонстрація успішного надсилання заявки для оренди авто у «Lux Rent».
-    </p>
-    <button
-      type="button"
-      id="closeModalBtn"
-      class="mt-6 w-full min-h-[46px] px-5 py-2.5 rounded-xl bg-[#D4AF37] text-[#0D0F12] font-semibold transition hover:bg-[#e5c249] focus:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
-    >
-      Закрити
-    </button>
-  </div>
-</div>
-
     </main>
 
     <!-- ==================== FOOTER SECTION ==================== -->
@@ -606,9 +728,10 @@
                 <h4 class="text-[#D4AF37] font-bold text-sm uppercase tracking-wider mb-4">Навігація</h4>
                 <ul class="space-y-2 text-sm text-[#A0AAB5]">
                     <li><a href="#catalog" class="hover:text-[#D4AF37] transition-colors">Автопарк</a></li>
-                    <li><a href="#services" class="hover:text-[#D4AF37] transition-colors">Послуги</a></li>
-                    <li><a href="#video-review" class="hover:text-[#D4AF37] transition-colors">Динаміка</a></li>
+                    <li><a href="#gallery" class="hover:text-[#D4AF37] transition-colors">Галерея</a></li>
+                    <li><a href="#reviews" class="hover:text-[#D4AF37] transition-colors">Відгуки</a></li>
                     <li><a href="#calculator" class="hover:text-[#D4AF37] transition-colors">Калькулятор</a></li>
+                    <li><a href="#contact-form" class="hover:text-[#D4AF37] transition-colors">Залишити заявку</a></li>
                 </ul>
             </div>
             <div>
@@ -625,6 +748,13 @@
         </div>
     </footer>
 
+    <!-- CDN скрипти: Swiper.js v11, Fancybox v5, Typed.js -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+    <!-- Ініціалізація плагінів та валідація форми -->
+    <script src="./assets/js/plugins.js" defer></script>
     <script src="./assets/js/validation.js" defer></script>
 
 </body>
