@@ -49,6 +49,7 @@
                 <a href="#video-review" class="text-sm font-medium text-[#A0AAB5] hover:text-[#D4AF37] transition-colors">Динаміка</a>
                 <a href="#calculator" class="text-sm font-medium text-[#A0AAB5] hover:text-[#D4AF37] transition-colors">Калькулятор</a>
                 <a href="#contacts" class="text-sm font-medium text-[#A0AAB5] hover:text-[#D4AF37] transition-colors">Контакти</a>
+                <a href="#contact-form" class="text-sm font-medium text-gray-300 hover:text-[#D4AF37] transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded">Залишити заявку</a>
             </nav>
 
             <!-- CTA Button Desktop -->
@@ -438,6 +439,160 @@
                 </div>
             </div>
         </section>
+
+<!-- Секція зворотного зв'язку Lux Rent -->
+<section id="contact-form" class="py-16 px-4 sm:px-6 lg:px-8 bg-[#0D0F12] text-white border-t border-white/10">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-10">
+      <span class="text-xs uppercase tracking-widest text-[#D4AF37] font-semibold">Персональний консьєрж 24/7</span>
+      <h2 class="text-3xl sm:text-4xl font-bold mt-2">Зв'язатися з менеджером Lux Rent</h2>
+      <p class="text-gray-400 mt-3 text-sm sm:text-base">
+        Залиште заявку для індивідуального підбору суперкара або уточнення умов оренди у Львові.
+      </p>
+    </div>
+
+    <form id="feedbackForm" novalidate class="bg-[#16191E] p-6 sm:p-8 rounded-2xl border border-white/10 shadow-2xl space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Поле: Ім'я -->
+        <div>
+          <label for="username" class="block text-sm font-medium text-gray-200 mb-2">
+            Ваше ім'я <span class="text-[#D4AF37]" aria-hidden="true">*</span>
+          </label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            autocomplete="name"
+            required
+            aria-required="true"
+            aria-invalid="false"
+            aria-describedby="usernameError"
+            placeholder="Наприклад: Олена"
+            class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#0D0F12] border border-gray-700 text-white placeholder-gray-500 transition duration-200 hover:border-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+          />
+          <p id="usernameError" role="alert" class="hidden mt-2 text-xs text-red-400"></p>
+        </div>
+
+        <!-- Поле: Емейл -->
+        <div>
+          <label for="email" class="block text-sm font-medium text-gray-200 mb-2">
+            Електронна пошта <span class="text-[#D4AF37]" aria-hidden="true">*</span>
+          </label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            required
+            aria-required="true"
+            aria-invalid="false"
+            aria-describedby="emailError"
+            placeholder="client@example.com"
+            class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#0D0F12] border border-gray-700 text-white placeholder-gray-500 transition duration-200 hover:border-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+          />
+          <p id="emailError" role="alert" class="hidden mt-2 text-xs text-red-400"></p>
+        </div>
+
+        <!-- Поле: Телефон -->
+        <div class="md:col-span-2">
+          <label for="phone" class="block text-sm font-medium text-gray-200 mb-2">
+            Номер телефону <span class="text-[#D4AF37]" aria-hidden="true">*</span>
+          </label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            autocomplete="tel"
+            inputmode="tel"
+            required
+            aria-required="true"
+            aria-invalid="false"
+            aria-describedby="phoneHint phoneError"
+            placeholder="+380501234567"
+            class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#0D0F12] border border-gray-700 text-white placeholder-gray-500 transition duration-200 hover:border-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+          />
+          <p id="phoneHint" class="mt-1.5 text-xs text-gray-500">Формат: +380XXXXXXXXX (без пробілів та дефісів)</p>
+          <p id="phoneError" role="alert" class="hidden mt-1 text-xs text-red-400"></p>
+        </div>
+      </div>
+
+      <!-- Поле: Повідомлення -->
+      <div>
+        <label for="message" class="block text-sm font-medium text-gray-200 mb-2">
+          Повідомлення або побажання щодо авто <span class="text-[#D4AF37]" aria-hidden="true">*</span>
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          rows="4"
+          required
+          aria-required="true"
+          aria-invalid="false"
+          aria-describedby="messageError"
+          placeholder="Вкажіть бажану модель суперкара, дати оренди або додаткові запитання..."
+          class="w-full px-4 py-3 rounded-xl bg-[#0D0F12] border border-gray-700 text-white placeholder-gray-500 transition duration-200 hover:border-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+        ></textarea>
+        <p id="messageError" role="alert" class="hidden mt-2 text-xs text-red-400"></p>
+      </div>
+
+      <!-- Чекбокс згоди -->
+      <div>
+        <div class="flex items-start gap-3">
+          <input
+            type="checkbox"
+            id="agreement"
+            name="agreement"
+            required
+            aria-required="true"
+            aria-invalid="false"
+            aria-describedby="agreementError"
+            class="mt-1 h-5 w-5 rounded border-gray-600 bg-[#0D0F12] text-[#D4AF37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] cursor-pointer"
+          />
+          <label for="agreement" class="text-sm text-gray-300 leading-snug cursor-pointer select-none">
+            Я погоджуюся з політикою конфіденційності та даю згоду на обробку персональних даних.
+          </label>
+        </div>
+        <p id="agreementError" role="alert" class="hidden mt-2 text-xs text-red-400"></p>
+      </div>
+
+      <!-- Кнопка надсилання -->
+      <button
+        type="submit"
+        class="w-full min-h-[50px] px-6 py-3.5 rounded-xl bg-[#D4AF37] text-[#0D0F12] font-bold text-base tracking-wide transition duration-200 hover:bg-[#e5c249] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#16191E] focus-visible:ring-[#D4AF37] cursor-pointer"
+      >
+        Надіслати заявку
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- Доступне модальне вікно підтвердження -->
+<div
+  id="successModal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modalTitle"
+  aria-describedby="modalDesc"
+  class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+>
+  <div class="bg-[#16191E] border border-[#D4AF37]/40 rounded-2xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl">
+    <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-green-500/15 border border-green-500 flex items-center justify-center text-green-400 text-2xl font-bold" aria-hidden="true">
+      ✓
+    </div>
+    <h3 id="modalTitle" class="text-xl font-bold text-white">Заявку успішно перевірено!</h3>
+    <p id="modalDesc" class="text-gray-300 text-sm mt-3 leading-relaxed">
+      Форма успішно пройшла клієнтську валідацію. Демонстрація успішного надсилання заявки для оренди авто у «Lux Rent».
+    </p>
+    <button
+      type="button"
+      id="closeModalBtn"
+      class="mt-6 w-full min-h-[46px] px-5 py-2.5 rounded-xl bg-[#D4AF37] text-[#0D0F12] font-semibold transition hover:bg-[#e5c249] focus:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
+    >
+      Закрити
+    </button>
+  </div>
+</div>
+
     </main>
 
     <!-- ==================== FOOTER SECTION ==================== -->
@@ -469,6 +624,8 @@
             <p>&copy; 2026 Lux Rent. Всі права захищено.</p>
         </div>
     </footer>
+
+    <script src="./assets/js/validation.js" defer></script>
 
 </body>
 </html>
