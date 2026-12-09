@@ -3,10 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lux Rent — Оренда екзотичних автомобілів та суперкарів</title>
+    <title>Lux Rent — Оренда екзотичних автомобілів та суперкарів у Львові</title>
+    <meta name="description" content="Преміальна оренда суперкарів у Львові від 1 години: Lamborghini, Ferrari, Porsche, McLaren, Rolls-Royce та Aston Martin. Прозорий онлайн-калькулятор вартості без прихованих платежів.">
+    <meta name="theme-color" content="#0D0F12">
+
+    <!-- Open Graph для соцмереж та SEO -->
+    <meta property="og:title" content="Lux Rent — Оренда екзотичних автомобілів та суперкарів">
+    <meta property="og:description" content="Кермуй мрією: оренда Ferrari, Lamborghini та Porsche у Львові від 1 години з миттєвим онлайн-розрахунком.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/hero_bg.jpg">
 
     <!-- Фав-іконка вкладки браузера -->
-    <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+    <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+
+    <!-- Preconnect & DNS-Prefetch для прискорення зовнішніх ресурсів -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+    <!-- Preload головного зображення Hero для швидкого LCP -->
+    <link rel="preload" as="image" href="assets/images/hero_bg.jpg" fetchpriority="high">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -26,18 +43,19 @@
             }
         }
     </script>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
-    <!-- CDN стилі: Swiper.js v11 та Fancybox v5 -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
+    <!-- Google Fonts з display=swap -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Неблокуюче (асинхронне) підключення іконок та стилів плагінів -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+    </noscript>
 
     <!-- Стилі перемикання на світлу тему, банера та логотипа -->
     <style>
@@ -53,14 +71,14 @@
             background-position: center center !important;
         }
 
-        /* Прозорий логотип у світлій темі: білі елементи стають чорними, а золото залишається золотим */
+        /* Прозорий логотип у світлій темі */
         html.light-theme .logo-img {
             filter: invert(1) hue-rotate(180deg) contrast(1.15);
         }
 
-        /* Насиченіший золотий акцент для кращої читабельності на світлому фоні */
+        /* Контрастний золотий акцент для WCAG AA на світлому фоні */
         html.light-theme .text-\[\#D4AF37\] {
-            color: #A68214 !important;
+            color: #96720B !important;
         }
         html.light-theme .border-\[\#D4AF37\] {
             border-color: #B8921E !important;
@@ -87,7 +105,7 @@
         html.light-theme .text-\[\#A0AAB5\],
         html.light-theme .text-gray-300,
         html.light-theme .text-gray-400 {
-            color: #4B5563 !important;
+            color: #374151 !important;
         }
         html.light-theme .border-\[\#2A2F37\],
         html.light-theme .border-gray-700,
@@ -112,12 +130,12 @@
     <header class="sticky top-0 z-50 bg-[#0D0F12]/90 backdrop-blur-md border-b border-[#2A2F37] py-4">
         <div class="mx-auto max-w-[1200px] px-4 flex items-center justify-between">
             <a href="#" class="flex items-center gap-3 text-2xl font-extrabold tracking-wider text-[#D4AF37]">
-                <img src="assets/icons/logo.svg" alt="Lux Rent Logo" class="logo-img h-10 w-auto object-contain transition-all duration-300">
+                <img src="assets/icons/logo.svg" alt="Логотип Lux Rent" width="40" height="40" class="logo-img h-10 w-auto object-contain transition-all duration-300">
                 <span>LUX RENT</span>
             </a>
 
             <!-- Navigation Desktop -->
-            <nav class="hidden md:flex items-center gap-6 lg:gap-8">
+            <nav aria-label="Головна навігація" class="hidden md:flex items-center gap-6 lg:gap-8">
                 <a href="#catalog" class="text-sm font-medium text-[#A0AAB5] hover:text-[#D4AF37] transition-colors">Автопарк</a>
                 <a href="#gallery" class="text-sm font-medium text-[#A0AAB5] hover:text-[#D4AF37] transition-colors">Галерея</a>
                 <a href="#reviews" class="text-sm font-medium text-[#A0AAB5] hover:text-[#D4AF37] transition-colors">Відгуки</a>
@@ -135,17 +153,17 @@
                     title="Змінити тему"
                     class="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#2A2F37] text-[#D4AF37] hover:border-[#D4AF37] transition-all cursor-pointer"
                 >
-                    <i id="themeIcon" class="fa-solid fa-sun text-lg"></i>
+                    <i id="themeIcon" class="fa-solid fa-sun text-lg" aria-hidden="true"></i>
                 </button>
 
                 <!-- CTA Button Desktop -->
                 <a href="#calculator" class="hidden md:inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#D4AF37] text-[#0D0F12] font-bold text-sm uppercase tracking-wider hover:bg-[#F0C43B] transition-all min-h-[44px]">
-                    <i class="fa-solid fa-calculator"></i> Забронювати
+                    <i class="fa-solid fa-calculator" aria-hidden="true"></i> Забронювати
                 </a>
 
                 <!-- Mobile Menu Toggle Button -->
-                <button aria-label="Відкрити меню" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg border border-[#2A2F37] text-white hover:text-[#D4AF37] min-h-[44px]">
-                    <i class="fa-solid fa-bars text-xl"></i>
+                <button type="button" aria-label="Відкрити меню" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg border border-[#2A2F37] text-white hover:text-[#D4AF37] min-w-[44px] min-h-[44px]">
+                    <i class="fa-solid fa-bars text-xl" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
@@ -192,7 +210,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <article class="bg-[#1E2228] p-6 rounded-xl border border-[#2A2F37] hover:border-[#D4AF37] transition-all duration-300 hover:-translate-y-1">
                         <div class="w-12 h-12 mb-4 flex items-center justify-start">
-                            <img src="assets/icons/Icon1.svg" alt="Страхування без франшизи" class="w-full h-full object-contain">
+                            <img src="assets/icons/Icon1.svg" alt="Іконка страхування без франшизи" width="48" height="48" loading="lazy" class="w-full h-full object-contain">
                         </div>
                         <h3 class="text-lg font-bold text-white mb-2">Страхування без франшизи</h3>
                         <p class="text-[#A0AAB5] text-sm leading-relaxed">Технічний огляд перед кожною орендою та цифровий протокол Check-in/out.</p>
@@ -200,7 +218,7 @@
 
                     <article class="bg-[#1E2228] p-6 rounded-xl border border-[#2A2F37] hover:border-[#D4AF37] transition-all duration-300 hover:-translate-y-1">
                         <div class="w-12 h-12 mb-4 flex items-center justify-start">
-                            <img src="assets/icons/Icon2.svg" alt="Миттєве бронювання" class="w-full h-full object-contain">
+                            <img src="assets/icons/Icon2.svg" alt="Іконка миттєвого бронювання" width="48" height="48" loading="lazy" class="w-full h-full object-contain">
                         </div>
                         <h3 class="text-lg font-bold text-white mb-2">Миттєве бронювання</h3>
                         <p class="text-[#A0AAB5] text-sm leading-relaxed">Онлайн-верифікація та підтвердження за 2 хвилини — без дзвінків і очікування менеджера.</p>
@@ -208,7 +226,7 @@
 
                     <article class="bg-[#1E2228] p-6 rounded-xl border border-[#2A2F37] hover:border-[#D4AF37] transition-all duration-300 hover:-translate-y-1">
                         <div class="w-12 h-12 mb-4 flex items-center justify-start">
-                            <img src="assets/icons/Icon3.svg" alt="Прозорий розрахунок" class="w-full h-full object-contain">
+                            <img src="assets/icons/Icon3.svg" alt="Іконка прозорого розрахунку" width="48" height="48" loading="lazy" class="w-full h-full object-contain">
                         </div>
                         <h3 class="text-lg font-bold text-white mb-2">Прозорий розрахунок</h3>
                         <p class="text-[#A0AAB5] text-sm leading-relaxed">Калькулятор показує оренду, страховку та заставу окремо — без прихованих комісій.</p>
@@ -228,14 +246,14 @@
                     <!-- Card 1: Lamborghini -->
                     <article class="flex flex-col bg-[#1E2228] rounded-xl border border-[#2A2F37] overflow-hidden hover:border-[#D4AF37] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                         <div class="relative h-52 bg-[#15181C]">
-                            <img src="assets/images/lambo.jpeg" alt="Lamborghini Huracán Evo" class="w-full h-full object-cover">
+                            <img src="assets/images/lambo.jpeg" alt="Lamborghini Huracán Evo" width="400" height="208" loading="lazy" decoding="async" class="w-full h-full object-cover">
                             <span class="absolute top-3 right-3 bg-[#D4AF37] text-[#0D0F12] text-xs font-bold px-2.5 py-1 rounded uppercase">Self-Drive</span>
                         </div>
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-bold text-white mb-2">Lamborghini Huracán Evo</h3>
                             <div class="flex gap-4 text-[#A0AAB5] text-xs mb-6">
-                                <span><i class="fa-solid fa-gauge-high"></i> 0-100: 2.9с</span>
-                                <span><i class="fa-solid fa-horse-head"></i> 640 к.с.</span>
+                                <span><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> 0-100: 2.9с</span>
+                                <span><i class="fa-solid fa-horse-head" aria-hidden="true"></i> 640 к.с.</span>
                             </div>
                             <div class="mt-auto pt-4 border-t border-[#2A2F37] flex items-center justify-between">
                                 <div class="text-xl font-extrabold text-[#D4AF37]">від 150$ <span class="text-xs text-[#A0AAB5] font-normal">/ год</span></div>
@@ -249,14 +267,14 @@
                     <!-- Card 2: Ferrari -->
                     <article class="flex flex-col bg-[#1E2228] rounded-xl border border-[#2A2F37] overflow-hidden hover:border-[#D4AF37] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                         <div class="relative h-52 bg-[#15181C]">
-                            <img src="assets/images/ferrari.jpg" alt="Ferrari F8 Tributo" class="w-full h-full object-cover">
+                            <img src="assets/images/ferrari.jpg" alt="Ferrari F8 Tributo" width="400" height="208" loading="lazy" decoding="async" class="w-full h-full object-cover">
                             <span class="absolute top-3 right-3 bg-[#D4AF37] text-[#0D0F12] text-xs font-bold px-2.5 py-1 rounded uppercase">Фотосесії</span>
                         </div>
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-bold text-white mb-2">Ferrari F8 Tributo</h3>
                             <div class="flex gap-4 text-[#A0AAB5] text-xs mb-6">
-                                <span><i class="fa-solid fa-gauge-high"></i> 0-100: 2.9с</span>
-                                <span><i class="fa-solid fa-horse-head"></i> 720 к.с.</span>
+                                <span><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> 0-100: 2.9с</span>
+                                <span><i class="fa-solid fa-horse-head" aria-hidden="true"></i> 720 к.с.</span>
                             </div>
                             <div class="mt-auto pt-4 border-t border-[#2A2F37] flex items-center justify-between">
                                 <div class="text-xl font-extrabold text-[#D4AF37]">від 170$ <span class="text-xs text-[#A0AAB5] font-normal">/ год</span></div>
@@ -270,14 +288,14 @@
                     <!-- Card 3: Porsche -->
                     <article class="flex flex-col bg-[#1E2228] rounded-xl border border-[#2A2F37] overflow-hidden hover:border-[#D4AF37] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                         <div class="relative h-52 bg-[#15181C]">
-                            <img src="assets/images/porsche.webp" alt="Porsche 911 GT3 RS" class="w-full h-full object-cover">
+                            <img src="assets/images/porsche.webp" alt="Porsche 911 GT3 RS" width="400" height="208" loading="lazy" decoding="async" class="w-full h-full object-cover">
                             <span class="absolute top-3 right-3 bg-[#D4AF37] text-[#0D0F12] text-xs font-bold px-2.5 py-1 rounded uppercase">Track / Вихідні</span>
                         </div>
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-bold text-white mb-2">Porsche 911 GT3 RS</h3>
                             <div class="flex gap-4 text-[#A0AAB5] text-xs mb-6">
-                                <span><i class="fa-solid fa-gauge-high"></i> 0-100: 3.2с</span>
-                                <span><i class="fa-solid fa-horse-head"></i> 525 к.с.</span>
+                                <span><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> 0-100: 3.2с</span>
+                                <span><i class="fa-solid fa-horse-head" aria-hidden="true"></i> 525 к.с.</span>
                             </div>
                             <div class="mt-auto pt-4 border-t border-[#2A2F37] flex items-center justify-between">
                                 <div class="text-xl font-extrabold text-[#D4AF37]">від 140$ <span class="text-xs text-[#A0AAB5] font-normal">/ год</span></div>
@@ -291,14 +309,14 @@
                     <!-- Card 4: McLaren -->
                     <article class="flex flex-col bg-[#1E2228] rounded-xl border border-[#2A2F37] overflow-hidden hover:border-[#D4AF37] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                         <div class="relative h-52 bg-[#15181C]">
-                            <img src="assets/images/mclaren.webp" alt="McLaren 720S" class="w-full h-full object-cover">
+                            <img src="assets/images/mclaren.webp" alt="McLaren 720S Spider" width="400" height="208" loading="lazy" decoding="async" class="w-full h-full object-cover">
                             <span class="absolute top-3 right-3 bg-[#D4AF37] text-[#0D0F12] text-xs font-bold px-2.5 py-1 rounded uppercase">Self-Drive</span>
                         </div>
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-bold text-white mb-2">McLaren 720S Spider</h3>
                             <div class="flex gap-4 text-[#A0AAB5] text-xs mb-6">
-                                <span><i class="fa-solid fa-gauge-high"></i> 0-100: 2.9с</span>
-                                <span><i class="fa-solid fa-horse-head"></i> 720 к.с.</span>
+                                <span><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> 0-100: 2.9с</span>
+                                <span><i class="fa-solid fa-horse-head" aria-hidden="true"></i> 720 к.с.</span>
                             </div>
                             <div class="mt-auto pt-4 border-t border-[#2A2F37] flex items-center justify-between">
                                 <div class="text-xl font-extrabold text-[#D4AF37]">від 180$ <span class="text-xs text-[#A0AAB5] font-normal">/ год</span></div>
@@ -312,14 +330,14 @@
                     <!-- Card 5: Rolls-Royce -->
                     <article class="flex flex-col bg-[#1E2228] rounded-xl border border-[#2A2F37] overflow-hidden hover:border-[#D4AF37] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                         <div class="relative h-52 bg-[#15181C]">
-                            <img src="assets/images/rolls.png" alt="Rolls-Royce Ghost" class="w-full h-full object-cover">
+                            <img src="assets/images/rolls.png" alt="Rolls-Royce Ghost Extended" width="400" height="208" loading="lazy" decoding="async" class="w-full h-full object-cover">
                             <span class="absolute top-3 right-3 bg-[#D4AF37] text-[#0D0F12] text-xs font-bold px-2.5 py-1 rounded uppercase">Весілля / ВІП</span>
                         </div>
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-bold text-white mb-2">Rolls-Royce Ghost Extended</h3>
                             <div class="flex gap-4 text-[#A0AAB5] text-xs mb-6">
-                                <span><i class="fa-solid fa-gauge-high"></i> 0-100: 4.8с</span>
-                                <span><i class="fa-solid fa-horse-head"></i> 571 к.с.</span>
+                                <span><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> 0-100: 4.8с</span>
+                                <span><i class="fa-solid fa-horse-head" aria-hidden="true"></i> 571 к.с.</span>
                             </div>
                             <div class="mt-auto pt-4 border-t border-[#2A2F37] flex items-center justify-between">
                                 <div class="text-xl font-extrabold text-[#D4AF37]">від 200$ <span class="text-xs text-[#A0AAB5] font-normal">/ год</span></div>
@@ -333,14 +351,14 @@
                     <!-- Card 6: Aston Martin -->
                     <article class="flex flex-col bg-[#1E2228] rounded-xl border border-[#2A2F37] overflow-hidden hover:border-[#D4AF37] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                         <div class="relative h-52 bg-[#15181C]">
-                            <img src="assets/images/aston.jfif" alt="Aston Martin DB11" class="w-full h-full object-cover">
+                            <img src="assets/images/aston.jfif" alt="Aston Martin DB11 V12" width="400" height="208" loading="lazy" decoding="async" class="w-full h-full object-cover">
                             <span class="absolute top-3 right-3 bg-[#D4AF37] text-[#0D0F12] text-xs font-bold px-2.5 py-1 rounded uppercase">Фотосесії / Кліпи</span>
                         </div>
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-bold text-white mb-2">Aston Martin DB11 V12</h3>
                             <div class="flex gap-4 text-[#A0AAB5] text-xs mb-6">
-                                <span><i class="fa-solid fa-gauge-high"></i> 0-100: 3.9с</span>
-                                <span><i class="fa-solid fa-horse-head"></i> 630 к.с.</span>
+                                <span><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> 0-100: 3.9с</span>
+                                <span><i class="fa-solid fa-horse-head" aria-hidden="true"></i> 630 к.с.</span>
                             </div>
                             <div class="mt-auto pt-4 border-t border-[#2A2F37] flex items-center justify-between">
                                 <div class="text-xl font-extrabold text-[#D4AF37]">від 160$ <span class="text-xs text-[#A0AAB5] font-normal">/ год</span></div>
@@ -365,27 +383,27 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     <a href="assets/images/lambo.jpeg" data-fancybox="lux-gallery" data-caption="Lamborghini Huracán Evo — 640 к.с., 0–100 км/год за 2.9 с" class="group overflow-hidden rounded-2xl border border-[#2A2F37] bg-[#1E2228] block">
-                        <img src="assets/images/lambo.jpeg" alt="Lamborghini Huracán Evo" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300 cursor-zoom-in" />
+                        <img src="assets/images/lambo.jpeg" alt="Lamborghini Huracán Evo у галереї" width="400" height="256" loading="lazy" decoding="async" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300 cursor-zoom-in">
                     </a>
 
                     <a href="assets/images/ferrari.jpg" data-fancybox="lux-gallery" data-caption="Ferrari F8 Tributo — 720 к.с., італійська класика треку" class="group overflow-hidden rounded-2xl border border-[#2A2F37] bg-[#1E2228] block">
-                        <img src="assets/images/ferrari.jpg" alt="Ferrari F8 Tributo" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300 cursor-zoom-in" />
+                        <img src="assets/images/ferrari.jpg" alt="Ferrari F8 Tributo у галереї" width="400" height="256" loading="lazy" decoding="async" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300 cursor-zoom-in">
                     </a>
 
                     <a href="assets/images/porsche.webp" data-fancybox="lux-gallery" data-caption="Porsche 911 GT3 RS — максимальна аеродинаміка та керованість" class="group overflow-hidden rounded-2xl border border-[#2A2F37] bg-[#1E2228] block">
-                        <img src="assets/images/porsche.webp" alt="Porsche 911 GT3 RS" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300 cursor-zoom-in" />
+                        <img src="assets/images/porsche.webp" alt="Porsche 911 GT3 RS у галереї" width="400" height="256" loading="lazy" decoding="async" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300 cursor-zoom-in">
                     </a>
 
                     <a href="assets/images/mclaren.webp" data-fancybox="lux-gallery" data-caption="McLaren 720S Spider — відкритий верх та 720 к.с." class="group overflow-hidden rounded-2xl border border-[#2A2F37] bg-[#1E2228] block">
-                        <img src="assets/images/mclaren.webp" alt="McLaren 720S Spider" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300 cursor-zoom-in" />
+                        <img src="assets/images/mclaren.webp" alt="McLaren 720S Spider у галереї" width="400" height="256" loading="lazy" decoding="async" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300 cursor-zoom-in">
                     </a>
 
                     <a href="assets/images/rolls.png" data-fancybox="lux-gallery" data-caption="Rolls-Royce Ghost Extended — безкомпромісний VIP-комфорт" class="group overflow-hidden rounded-2xl border border-[#2A2F37] bg-[#1E2228] block">
-                        <img src="assets/images/rolls.png" alt="Rolls-Royce Ghost Extended" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300 cursor-zoom-in" />
+                        <img src="assets/images/rolls.png" alt="Rolls-Royce Ghost Extended у галереї" width="400" height="256" loading="lazy" decoding="async" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300 cursor-zoom-in">
                     </a>
 
                     <a href="assets/images/aston.jfif" data-fancybox="lux-gallery" data-caption="Aston Martin DB11 V12 — британська елегантність" class="group overflow-hidden rounded-2xl border border-[#2A2F37] bg-[#1E2228] block">
-                        <img src="assets/images/aston.jfif" alt="Aston Martin DB11 V12" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300 cursor-zoom-in" />
+                        <img src="assets/images/aston.jfif" alt="Aston Martin DB11 V12 у галереї" width="400" height="256" loading="lazy" decoding="async" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300 cursor-zoom-in">
                     </a>
                 </div>
             </div>
@@ -405,11 +423,11 @@
                         <!-- Слайд 1 -->
                         <div class="swiper-slide h-auto bg-[#1E2228] p-7 rounded-2xl border border-[#2A2F37] flex flex-col justify-between">
                             <div>
-                                <div class="text-[#D4AF37] text-sm mb-3">★★★★★</div>
+                                <div class="text-[#D4AF37] text-sm mb-3" aria-label="Оцінка 5 з 5">★★★★★</div>
                                 <p class="text-[#A0AAB5] text-sm italic mb-6">«Орендував Lamborghini Huracán на вікенд у Львові. Подача авто точно вчасно, чистий салон і жодних прихованих платежів.»</p>
                             </div>
                             <div>
-                                <h4 class="font-bold text-white text-sm">Максим Ковальчук</h4>
+                                <h3 class="font-bold text-white text-sm">Максим Ковальчук</h3>
                                 <p class="text-xs text-[#D4AF37]">Підприємець</p>
                             </div>
                         </div>
@@ -417,11 +435,11 @@
                         <!-- Слайд 2 -->
                         <div class="swiper-slide h-auto bg-[#1E2228] p-7 rounded-2xl border border-[#2A2F37] flex flex-col justify-between">
                             <div>
-                                <div class="text-[#D4AF37] text-sm mb-3">★★★★★</div>
+                                <div class="text-[#D4AF37] text-sm mb-3" aria-label="Оцінка 5 з 5">★★★★★</div>
                                 <p class="text-[#A0AAB5] text-sm italic mb-6">«Брали Ferrari F8 Tributo для комерційної фотосесії. Авто виглядає бездоганно, а оформлення зайняло всього 10 хвилин.»</p>
                             </div>
                             <div>
-                                <h4 class="font-bold text-white text-sm">Софія Мельник</h4>
+                                <h3 class="font-bold text-white text-sm">Софія Мельник</h3>
                                 <p class="text-xs text-[#D4AF37]">Арт-директорка</p>
                             </div>
                         </div>
@@ -429,11 +447,11 @@
                         <!-- Слайд 3 -->
                         <div class="swiper-slide h-auto bg-[#1E2228] p-7 rounded-2xl border border-[#2A2F37] flex flex-col justify-between">
                             <div>
-                                <div class="text-[#D4AF37] text-sm mb-3">★★★★★</div>
+                                <div class="text-[#D4AF37] text-sm mb-3" aria-label="Оцінка 5 з 5">★★★★★</div>
                                 <p class="text-[#A0AAB5] text-sm italic mb-6">«Неймовірні емоції від Porsche 911 GT3 RS. Дуже зручний калькулятор на сайті — фінальна сума повністю збіглася з розрахунком.»</p>
                             </div>
                             <div>
-                                <h4 class="font-bold text-white text-sm">Тарас Савченко</h4>
+                                <h3 class="font-bold text-white text-sm">Тарас Савченко</h3>
                                 <p class="text-xs text-[#D4AF37]">IT-архітектор</p>
                             </div>
                         </div>
@@ -441,11 +459,11 @@
                         <!-- Слайд 4 -->
                         <div class="swiper-slide h-auto bg-[#1E2228] p-7 rounded-2xl border border-[#2A2F37] flex flex-col justify-between">
                             <div>
-                                <div class="text-[#D4AF37] text-sm mb-3">★★★★★</div>
+                                <div class="text-[#D4AF37] text-sm mb-3" aria-label="Оцінка 5 з 5">★★★★★</div>
                                 <p class="text-[#A0AAB5] text-sm italic mb-6">«Замовляли Rolls-Royce Ghost на весільний кортеж. Преміальний сервіс, ідеальна тиша в салоні та ввічливий консьєрж 24/7.»</p>
                             </div>
                             <div>
-                                <h4 class="font-bold text-white text-sm">Олена та Андрій</h4>
+                                <h3 class="font-bold text-white text-sm">Олена та Андрій</h3>
                                 <p class="text-xs text-[#D4AF37]">Клієнти VIP-сервісу</p>
                             </div>
                         </div>
@@ -453,11 +471,11 @@
                         <!-- Слайд 5 -->
                         <div class="swiper-slide h-auto bg-[#1E2228] p-7 rounded-2xl border border-[#2A2F37] flex flex-col justify-between">
                             <div>
-                                <div class="text-[#D4AF37] text-sm mb-3">★★★★★</div>
+                                <div class="text-[#D4AF37] text-sm mb-3" aria-label="Оцінка 5 з 5">★★★★★</div>
                                 <p class="text-[#A0AAB5] text-sm italic mb-6">«Aston Martin DB11 — це чисте мистецтво. Вже втретє звертаюся до Lux Rent, завжди бездоганний технічний стан автомобілів.»</p>
                             </div>
                             <div>
-                                <h4 class="font-bold text-white text-sm">Денис Романенко</h4>
+                                <h3 class="font-bold text-white text-sm">Денис Романенко</h3>
                                 <p class="text-xs text-[#D4AF37]">Інвестор</p>
                             </div>
                         </div>
@@ -489,7 +507,7 @@
                     <div class="relative w-full aspect-video">
                         <iframe 
                             src="https://www.youtube.com/embed/FzmKf_amn8I?rel=0" 
-                            title="Aston Martin DB11 - Динаміка руху та драйв"
+                            title="Aston Martin DB11 — Динаміка руху та драйв"
                             loading="lazy"
                             class="absolute top-0 left-0 w-full h-full border-0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
@@ -500,7 +518,7 @@
             </div>
         </section>
 
-<!-- ==================== RENTAL COST CALCULATOR SECTION ==================== -->
+        <!-- ==================== RENTAL COST CALCULATOR SECTION ==================== -->
         <section class="py-16 md:py-24 bg-[#1E2228]/40" id="calculator">
             <div class="mx-auto max-w-[1200px] px-4">
                 <div class="max-w-3xl mx-auto bg-[#1E2228] rounded-2xl border border-[#2A2F37] p-6 md:p-10 shadow-2xl">
@@ -544,7 +562,7 @@
                             </select>
                         </div>
 
-                        <!-- 3. Дата початку та Тривалість (Number Input для тестування Edge Cases) -->
+                        <!-- 3. Дата початку та Тривалість (Number Input) -->
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
                                 <label for="rent-start" class="block text-xs font-bold uppercase text-[#D4AF37] mb-2">Дата та час початку</label>
@@ -660,26 +678,26 @@
                             <h3 class="text-xl font-bold text-white mb-4">Контактна інформація</h3>
                             <div class="space-y-4 text-sm text-[#A0AAB5]">
                                 <p class="flex items-start gap-3">
-                                    <i class="fa-solid fa-location-dot text-[#D4AF37] text-lg mt-1"></i>
+                                    <i class="fa-solid fa-location-dot text-[#D4AF37] text-lg mt-1" aria-hidden="true"></i>
                                     <span><strong>Адреса:</strong><br>м. Львів, вул. Степана Бандери, 12, 79000</span>
                                 </p>
                                 <p class="flex items-start gap-3">
-                                    <i class="fa-solid fa-phone text-[#D4AF37] text-lg mt-1"></i>
+                                    <i class="fa-solid fa-phone text-[#D4AF37] text-lg mt-1" aria-hidden="true"></i>
                                     <span><strong>Гаряча лінія 24/7:</strong><br><a href="tel:+380990000000" class="hover:text-white transition-colors">+38 (099) 000-00-00</a></span>
                                 </p>
                                 <p class="flex items-start gap-3">
-                                    <i class="fa-solid fa-envelope text-[#D4AF37] text-lg mt-1"></i>
+                                    <i class="fa-solid fa-envelope text-[#D4AF37] text-lg mt-1" aria-hidden="true"></i>
                                     <span><strong>Email:</strong><br><a href="mailto:hello@luxrent.ua" class="hover:text-white transition-colors">hello@luxrent.ua</a></span>
                                 </p>
                                 <p class="flex items-start gap-3">
-                                    <i class="fa-solid fa-clock text-[#D4AF37] text-lg mt-1"></i>
+                                    <i class="fa-solid fa-clock text-[#D4AF37] text-lg mt-1" aria-hidden="true"></i>
                                     <span><strong>Графік роботи:</strong><br>Без вихідних: 08:00 – 22:00</span>
                                 </p>
                             </div>
                         </div>
 
                         <a href="https://maps.google.com/?q=49.833908,24.015163" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3 rounded-lg border border-[#2A2F37] text-[#D4AF37] font-bold text-xs uppercase tracking-wider hover:border-[#D4AF37] transition-all min-h-[44px]">
-                            <i class="fa-solid fa-compass"></i> Прокласти маршрут
+                            <i class="fa-solid fa-compass" aria-hidden="true"></i> Прокласти маршрут
                         </a>
                     </div>
 
@@ -726,7 +744,7 @@
                                 aria-describedby="usernameError"
                                 placeholder="Наприклад: Олена"
                                 class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#0D0F12] border border-gray-700 text-white placeholder-gray-500 transition duration-200 hover:border-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
-                            />
+                            >
                             <p id="usernameError" role="alert" class="hidden mt-2 text-xs text-red-400"></p>
                         </div>
 
@@ -746,7 +764,7 @@
                                 aria-describedby="emailError"
                                 placeholder="client@example.com"
                                 class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#0D0F12] border border-gray-700 text-white placeholder-gray-500 transition duration-200 hover:border-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
-                            />
+                            >
                             <p id="emailError" role="alert" class="hidden mt-2 text-xs text-red-400"></p>
                         </div>
 
@@ -767,8 +785,8 @@
                                 aria-describedby="phoneHint phoneError"
                                 placeholder="+380501234567"
                                 class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#0D0F12] border border-gray-700 text-white placeholder-gray-500 transition duration-200 hover:border-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
-                            />
-                            <p id="phoneHint" class="mt-1.5 text-xs text-gray-500">Формат: +380XXXXXXXXX (без пробілів та дефісів)</p>
+                            >
+                            <p id="phoneHint" class="mt-1.5 text-xs text-gray-400">Формат: +380XXXXXXXXX (без пробілів та дефісів)</p>
                             <p id="phoneError" role="alert" class="hidden mt-1 text-xs text-red-400"></p>
                         </div>
                     </div>
@@ -804,7 +822,7 @@
                                 aria-invalid="false"
                                 aria-describedby="agreementError"
                                 class="mt-1 h-5 w-5 rounded border-gray-600 bg-[#0D0F12] text-[#D4AF37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] cursor-pointer"
-                            />
+                            >
                             <label for="agreement" class="text-sm text-gray-300 leading-snug cursor-pointer select-none">
                                 Я погоджуюся з політикою конфіденційності та даю згоду на обробку персональних даних.
                             </label>
@@ -859,7 +877,7 @@
                 <p class="text-[#A0AAB5] text-sm mt-3 leading-relaxed">Преміальна оренда екзотичних авто. Прозоро та без прихованих платежів.</p>
             </div>
             <div>
-                <h4 class="text-[#D4AF37] font-bold text-sm uppercase tracking-wider mb-4">Навігація</h4>
+                <h3 class="text-[#D4AF37] font-bold text-sm uppercase tracking-wider mb-4">Навігація</h3>
                 <ul class="space-y-2 text-sm text-[#A0AAB5]">
                     <li><a href="#catalog" class="hover:text-[#D4AF37] transition-colors">Автопарк</a></li>
                     <li><a href="#gallery" class="hover:text-[#D4AF37] transition-colors">Галерея</a></li>
@@ -869,11 +887,11 @@
                 </ul>
             </div>
             <div>
-                <h4 class="text-[#D4AF37] font-bold text-sm uppercase tracking-wider mb-4">Контакти</h4>
+                <h3 class="text-[#D4AF37] font-bold text-sm uppercase tracking-wider mb-4">Контакти</h3>
                 <div class="space-y-2 text-sm text-[#A0AAB5]">
-                    <p><i class="fa-solid fa-phone text-[#D4AF37] mr-2"></i> +38 (099) 000-00-00</p>
-                    <p><i class="fa-solid fa-envelope text-[#D4AF37] mr-2"></i> hello@luxrent.ua</p>
-                    <p><i class="fa-solid fa-location-dot text-[#D4AF37] mr-2"></i> м. Львів, вул. Степана Бандери, 12</p>
+                    <p><i class="fa-solid fa-phone text-[#D4AF37] mr-2" aria-hidden="true"></i> +38 (099) 000-00-00</p>
+                    <p><i class="fa-solid fa-envelope text-[#D4AF37] mr-2" aria-hidden="true"></i> hello@luxrent.ua</p>
+                    <p><i class="fa-solid fa-location-dot text-[#D4AF37] mr-2" aria-hidden="true"></i> м. Львів, вул. Степана Бандери, 12</p>
                 </div>
             </div>
         </div>
@@ -882,10 +900,10 @@
         </div>
     </footer>
 
-    <!-- CDN скрипти: Swiper.js v11, Fancybox v5, Typed.js -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <!-- CDN скрипти з defer для неблокуючого завантаження -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
 
     <!-- Ініціалізація плагінів, віджета калькулятора та валідація форми -->
     <script src="./assets/js/plugins.js" defer></script>
