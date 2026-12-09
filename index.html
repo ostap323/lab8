@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lux Rent — Оренда екзотичних автомобілів та суперкарів</title>
 
+    <!-- Фав-іконка вкладки браузера -->
+    <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -35,6 +38,73 @@
     <!-- CDN стилі: Swiper.js v11 та Fancybox v5 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
+
+    <!-- Стилі перемикання на світлу тему, банера та логотипа -->
+    <style>
+        /* Базовий темний Hero-банер */
+        .hero-banner {
+            background-image: linear-gradient(90deg, rgba(13,15,18,0.95) 0%, rgba(13,15,18,0.65) 55%, rgba(13,15,18,0.15) 100%), url('assets/images/hero_bg.jpg');
+            background-position: right bottom;
+        }
+
+        /* Світлий Hero-банер із файлом .jfif у світлій темі */
+        html.light-theme .hero-banner {
+            background-image: linear-gradient(90deg, rgba(244,246,248,0.95) 0%, rgba(244,246,248,0.75) 36%, rgba(244,246,248,0.0) 52%), url('assets/images/hero_bg_light.jfif') !important;
+            background-position: center center !important;
+        }
+
+        /* Прозорий логотип у світлій темі: білі елементи стають чорними, а золото залишається золотим */
+        html.light-theme .logo-img {
+            filter: invert(1) hue-rotate(180deg) contrast(1.15);
+        }
+
+        /* Насиченіший золотий акцент для кращої читабельності на світлому фоні */
+        html.light-theme .text-\[\#D4AF37\] {
+            color: #A68214 !important;
+        }
+        html.light-theme .border-\[\#D4AF37\] {
+            border-color: #B8921E !important;
+        }
+
+        html.light-theme body,
+        html.light-theme .bg-\[\#0D0F12\],
+        html.light-theme .bg-\[\#0D0F12\]\/90,
+        html.light-theme .bg-\[\#080A0C\] {
+            background-color: #F8F9FA !important;
+            color: #111827 !important;
+        }
+        html.light-theme .bg-\[\#1E2228\],
+        html.light-theme .bg-\[\#1E2228\]\/40,
+        html.light-theme .bg-\[\#16191E\],
+        html.light-theme .bg-\[\#15181C\] {
+            background-color: #FFFFFF !important;
+            color: #111827 !important;
+        }
+        html.light-theme .text-white,
+        html.light-theme .text-gray-200 {
+            color: #111827 !important;
+        }
+        html.light-theme .text-\[\#A0AAB5\],
+        html.light-theme .text-gray-300,
+        html.light-theme .text-gray-400 {
+            color: #4B5563 !important;
+        }
+        html.light-theme .border-\[\#2A2F37\],
+        html.light-theme .border-gray-700,
+        html.light-theme .border-white\/10 {
+            border-color: #D1D5DB !important;
+        }
+        html.light-theme input,
+        html.light-theme textarea,
+        html.light-theme select {
+            background-color: #F3F4F6 !important;
+            color: #111827 !important;
+            border-color: #D1D5DB !important;
+        }
+        html.light-theme #contacts iframe {
+            filter: none !important;
+        }
+    </style>
 </head>
 <body class="bg-[#0D0F12] text-[#F5F7FA] font-['Plus_Jakarta_Sans',sans-serif] antialiased">
 
@@ -42,7 +112,7 @@
     <header class="sticky top-0 z-50 bg-[#0D0F12]/90 backdrop-blur-md border-b border-[#2A2F37] py-4">
         <div class="mx-auto max-w-[1200px] px-4 flex items-center justify-between">
             <a href="#" class="flex items-center gap-3 text-2xl font-extrabold tracking-wider text-[#D4AF37]">
-                <img src="assets/icons/logo.svg" alt="Lux Rent Logo" class="h-10 w-auto object-contain">
+                <img src="assets/icons/logo.svg" alt="Lux Rent Logo" class="logo-img h-10 w-auto object-contain transition-all duration-300">
                 <span>LUX RENT</span>
             </a>
 
@@ -56,23 +126,35 @@
                 <a href="#contact-form" class="text-sm font-medium text-gray-300 hover:text-[#D4AF37] transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded">Залишити заявку</a>
             </nav>
 
-            <!-- CTA Button Desktop -->
-            <a href="#calculator" class="hidden md:inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#D4AF37] text-[#0D0F12] font-bold text-sm uppercase tracking-wider hover:bg-[#F0C43B] transition-all min-h-[44px]">
-                <i class="fa-solid fa-calculator"></i> Забронювати
-            </a>
+            <!-- Кнопки дій та перемикач теми -->
+            <div class="flex items-center gap-3">
+                <button
+                    type="button"
+                    id="themeToggle"
+                    aria-label="Перемкнути тему оформлення"
+                    title="Змінити тему"
+                    class="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#2A2F37] text-[#D4AF37] hover:border-[#D4AF37] transition-all cursor-pointer"
+                >
+                    <i id="themeIcon" class="fa-solid fa-sun text-lg"></i>
+                </button>
 
-            <!-- Mobile Menu Toggle Button -->
-            <button aria-label="Відкрити меню" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg border border-[#2A2F37] text-white hover:text-[#D4AF37] min-h-[44px]">
-                <i class="fa-solid fa-bars text-xl"></i>
-            </button>
+                <!-- CTA Button Desktop -->
+                <a href="#calculator" class="hidden md:inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#D4AF37] text-[#0D0F12] font-bold text-sm uppercase tracking-wider hover:bg-[#F0C43B] transition-all min-h-[44px]">
+                    <i class="fa-solid fa-calculator"></i> Забронювати
+                </a>
+
+                <!-- Mobile Menu Toggle Button -->
+                <button aria-label="Відкрити меню" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg border border-[#2A2F37] text-white hover:text-[#D4AF37] min-h-[44px]">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
         </div>
     </header>
 
     <!-- Main Content -->
     <main>
         <!-- ==================== HERO SECTION ==================== -->
-        <section class="relative py-20 md:py-32 min-h-[85vh] flex items-center bg-cover bg-center bg-no-repeat" 
-                 style="background-image: linear-gradient(90deg, rgba(13,15,18,0.95) 0%, rgba(13,15,18,0.7) 100%), url('assets/images/hero_bg.jpg');">
+        <section class="hero-banner relative py-20 md:py-32 min-h-[85vh] flex items-center bg-cover bg-no-repeat transition-all duration-300">
             <div class="mx-auto max-w-[1200px] px-4 w-full">
                 <div class="max-w-2xl">
                     <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37] mb-4">
@@ -418,7 +500,7 @@
             </div>
         </section>
 
-        <!-- ==================== RENTAL COST CALCULATOR SECTION ==================== -->
+<!-- ==================== RENTAL COST CALCULATOR SECTION ==================== -->
         <section class="py-16 md:py-24 bg-[#1E2228]/40" id="calculator">
             <div class="mx-auto max-w-[1200px] px-4">
                 <div class="max-w-3xl mx-auto bg-[#1E2228] rounded-2xl border border-[#2A2F37] p-6 md:p-10 shadow-2xl">
@@ -426,79 +508,131 @@
                         Калькулятор вартості в реальному часі
                     </h2>
                     <p class="text-center text-[#A0AAB5] text-sm mb-8">
-                        Обирайте тариф, страховку та модель суперкара — вартість оновлюється прозоро
+                        Обирайте формат, тривалість, страховку та модель суперкара — вартість оновлюється миттєво
                     </p>
 
-                    <form onsubmit="event.preventDefault();" class="space-y-6">
+                    <form id="rentalCalculatorForm" novalidate class="space-y-6">
+                        <!-- 1. Формат оренди (Radio) -->
                         <div>
-                            <label class="block text-xs font-bold uppercase text-[#D4AF37] mb-2">Формат оренди</label>
-                            <div class="grid grid-cols-2 gap-3">
-                                <button type="button" class="py-3 px-4 rounded-lg bg-[#D4AF37] text-[#0D0F12] font-bold text-sm text-center">
-                                    Погодинно
-                                </button>
-                                <button type="button" class="py-3 px-4 rounded-lg bg-[#15181C] text-[#A0AAB5] font-medium text-sm text-center border border-[#2A2F37] hover:border-[#D4AF37]">
-                                    Подобово
-                                </button>
+                            <span class="block text-xs font-bold uppercase text-[#D4AF37] mb-2">Формат оренди</span>
+                            <div class="grid grid-cols-2 gap-3" role="radiogroup" aria-label="Формат оренди">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="rentFormat" value="hourly" checked class="peer sr-only">
+                                    <div class="py-3 px-4 rounded-lg bg-[#15181C] text-[#A0AAB5] font-medium text-sm text-center border border-[#2A2F37] peer-checked:bg-[#D4AF37] peer-checked:text-[#0D0F12] peer-checked:font-bold peer-checked:border-[#D4AF37] transition-all">
+                                        Погодинно
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="rentFormat" value="daily" class="peer sr-only">
+                                    <div class="py-3 px-4 rounded-lg bg-[#15181C] text-[#A0AAB5] font-medium text-sm text-center border border-[#2A2F37] peer-checked:bg-[#D4AF37] peer-checked:text-[#0D0F12] peer-checked:font-bold peer-checked:border-[#D4AF37] transition-all">
+                                        Подобово (-20%)
+                                    </div>
+                                </label>
                             </div>
                         </div>
 
+                        <!-- 2. Модель суперкара (Select) -->
                         <div>
-                            <label class="block text-xs font-bold uppercase text-[#D4AF37] mb-2">Модель суперкара</label>
-                            <select class="w-full bg-[#15181C] border border-[#2A2F37] rounded-lg p-3.5 text-white text-sm focus:border-[#D4AF37] focus:outline-none">
-                                <option>Lamborghini Huracán Evo (150$/год)</option>
-                                <option>Ferrari F8 Tributo (170$/год)</option>
-                                <option>Porsche 911 GT3 RS (140$/год)</option>
-                                <option>McLaren 720S Spider (180$/год)</option>
-                                <option>Rolls-Royce Ghost Extended (200$/год)</option>
-                                <option>Aston Martin DB11 V12 (160$/год)</option>
+                            <label for="car-model" class="block text-xs font-bold uppercase text-[#D4AF37] mb-2">Модель суперкара</label>
+                            <select id="car-model" class="w-full bg-[#15181C] border border-[#2A2F37] rounded-lg p-3.5 text-white text-sm focus:border-[#D4AF37] focus:outline-none">
+                                <option value="150" data-name="Lamborghini Huracán Evo">Lamborghini Huracán Evo (150$/год)</option>
+                                <option value="170" data-name="Ferrari F8 Tributo">Ferrari F8 Tributo (170$/год)</option>
+                                <option value="140" data-name="Porsche 911 GT3 RS">Porsche 911 GT3 RS (140$/год)</option>
+                                <option value="180" data-name="McLaren 720S Spider">McLaren 720S Spider (180$/год)</option>
+                                <option value="200" data-name="Rolls-Royce Ghost Extended">Rolls-Royce Ghost Extended (200$/год)</option>
+                                <option value="160" data-name="Aston Martin DB11 V12">Aston Martin DB11 V12 (160$/год)</option>
                             </select>
                         </div>
 
+                        <!-- 3. Дата початку та Тривалість (Number Input для тестування Edge Cases) -->
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-bold uppercase text-[#D4AF37] mb-2">Дата та час початку</label>
-                                <input type="datetime-local" class="w-full bg-[#15181C] border border-[#2A2F37] rounded-lg p-3 text-white text-sm focus:border-[#D4AF37] focus:outline-none">
+                                <label for="rent-start" class="block text-xs font-bold uppercase text-[#D4AF37] mb-2">Дата та час початку</label>
+                                <input id="rent-start" type="datetime-local" class="w-full bg-[#15181C] border border-[#2A2F37] rounded-lg p-3 text-white text-sm focus:border-[#D4AF37] focus:outline-none">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold uppercase text-[#D4AF37] mb-2">Тривалість (годин)</label>
-                                <select class="w-full bg-[#15181C] border border-[#2A2F37] rounded-lg p-3.5 text-white text-sm focus:border-[#D4AF37] focus:outline-none">
-                                    <option>2 години (Мінімум для зйомок)</option>
-                                    <option selected>4 години</option>
-                                    <option>8 годин</option>
-                                    <option>12 годин</option>
-                                </select>
+                                <label for="rent-duration" id="durationLabel" class="block text-xs font-bold uppercase text-[#D4AF37] mb-2">
+                                    Тривалість (годин, від 1 до 72)
+                                </label>
+                                <input
+                                    id="rent-duration"
+                                    type="number"
+                                    min="1"
+                                    max="72"
+                                    step="1"
+                                    value="4"
+                                    required
+                                    aria-required="true"
+                                    aria-invalid="false"
+                                    aria-describedby="durationError"
+                                    class="w-full bg-[#15181C] border border-[#2A2F37] rounded-lg p-3 text-white text-sm focus:border-[#D4AF37] focus:outline-none transition-colors"
+                                >
+                                <p id="durationError" role="alert" class="hidden mt-1.5 text-xs text-red-400 font-medium"></p>
                             </div>
                         </div>
 
+                        <!-- 4. Пакет страхування (Radio) -->
                         <div>
-                            <label class="block text-xs font-bold uppercase text-[#D4AF37] mb-2">Пакет страхування</label>
-                            <div class="grid grid-cols-3 gap-2">
-                                <button type="button" class="py-2.5 text-xs font-semibold rounded-lg bg-[#15181C] border border-[#2A2F37] text-[#A0AAB5]">Basic</button>
-                                <button type="button" class="py-2.5 text-xs font-semibold rounded-lg bg-[#15181C] border border-[#2A2F37] text-[#A0AAB5]">Premium</button>
-                                <button type="button" class="py-2.5 text-xs font-bold rounded-lg bg-[#D4AF37] text-[#0D0F12]">VIP</button>
+                            <span class="block text-xs font-bold uppercase text-[#D4AF37] mb-2">Пакет страхування</span>
+                            <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Пакет страхування">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="insurancePackage" value="0" class="peer sr-only">
+                                    <div class="py-2.5 text-xs font-semibold rounded-lg bg-[#15181C] border border-[#2A2F37] text-[#A0AAB5] text-center peer-checked:bg-[#D4AF37] peer-checked:text-[#0D0F12] peer-checked:font-bold peer-checked:border-[#D4AF37] transition-all">
+                                        Basic (0$)
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="insurancePackage" value="60" class="peer sr-only">
+                                    <div class="py-2.5 text-xs font-semibold rounded-lg bg-[#15181C] border border-[#2A2F37] text-[#A0AAB5] text-center peer-checked:bg-[#D4AF37] peer-checked:text-[#0D0F12] peer-checked:font-bold peer-checked:border-[#D4AF37] transition-all">
+                                        Premium (+60$)
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="insurancePackage" value="120" checked class="peer sr-only">
+                                    <div class="py-2.5 text-xs font-semibold rounded-lg bg-[#15181C] border border-[#2A2F37] text-[#A0AAB5] text-center peer-checked:bg-[#D4AF37] peer-checked:text-[#0D0F12] peer-checked:font-bold peer-checked:border-[#D4AF37] transition-all">
+                                        VIP (+120$)
+                                    </div>
+                                </label>
                             </div>
                         </div>
 
+                        <!-- 5. Додаткова опція: Доставка (Checkbox) -->
+                        <div class="flex items-center justify-between bg-[#15181C] p-3.5 rounded-xl border border-[#2A2F37]">
+                            <label for="delivery-option" class="text-sm text-white font-medium cursor-pointer select-none">
+                                Адресна подача авто по Львову (+50 $)
+                            </label>
+                            <input
+                                id="delivery-option"
+                                type="checkbox"
+                                class="h-5 w-5 rounded border-gray-600 bg-[#0D0F12] text-[#D4AF37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] cursor-pointer"
+                            >
+                        </div>
+
+                        <!-- Блок деталізації та результату -->
                         <div class="bg-[#15181C] p-4 rounded-xl border border-[#2A2F37] space-y-2 text-sm">
                             <div class="flex justify-between text-[#A0AAB5]">
-                                <span>Оренда (4 год × 150$)</span>
-                                <span>600 $</span>
+                                <span id="rent-breakdown-label">Оренда (4 год × 150$)</span>
+                                <span id="rent-subtotal">600 $</span>
                             </div>
                             <div class="flex justify-between text-[#A0AAB5]">
-                                <span>Страховка VIP</span>
-                                <span>120 $</span>
+                                <span>Страхування</span>
+                                <span id="insurance-subtotal">120 $</span>
                             </div>
                             <div class="flex justify-between text-[#A0AAB5]">
                                 <span>Доставка за адресою</span>
-                                <span class="text-[#D4AF37]">0 $ (Безкоштовно)</span>
+                                <span id="delivery-subtotal" class="text-[#D4AF37]">0 $ (Самовивіз)</span>
                             </div>
                             <div class="pt-3 border-t border-[#2A2F37] flex justify-between items-center text-lg font-bold">
                                 <span class="text-white">Разом:</span>
-                                <span class="text-2xl font-extrabold text-[#D4AF37]">720 $</span>
+                                <span id="total-price" class="text-2xl font-extrabold text-[#D4AF37]">720 $</span>
                             </div>
                         </div>
 
-                        <button type="submit" class="w-full py-4 rounded-lg bg-[#D4AF37] text-[#0D0F12] font-extrabold text-base uppercase tracking-wider hover:bg-[#F0C43B] transition-all shadow-lg min-h-[44px]">
+                        <button
+                            type="submit"
+                            id="calcSubmitBtn"
+                            class="w-full py-4 rounded-lg bg-[#D4AF37] text-[#0D0F12] font-extrabold text-base uppercase tracking-wider hover:bg-[#F0C43B] transition-all shadow-lg min-h-[44px] disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
                             Забронювати зараз
                         </button>
                     </form>
@@ -544,15 +678,15 @@
                             </div>
                         </div>
 
-                        <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3 rounded-lg border border-[#2A2F37] text-[#D4AF37] font-bold text-xs uppercase tracking-wider hover:border-[#D4AF37] transition-all min-h-[44px]">
+                        <a href="https://maps.google.com/?q=49.833908,24.015163" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3 rounded-lg border border-[#2A2F37] text-[#D4AF37] font-bold text-xs uppercase tracking-wider hover:border-[#D4AF37] transition-all min-h-[44px]">
                             <i class="fa-solid fa-compass"></i> Прокласти маршрут
                         </a>
                     </div>
 
-                    <!-- Responsive Google Maps Embed Container -->
+                    <!-- Responsive Google Maps Embed Container з точкою (маркером) -->
                     <div class="lg:col-span-2 overflow-hidden rounded-2xl border border-[#2A2F37] min-h-[350px] shadow-2xl bg-[#1E2228]">
                         <iframe 
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2573.35242308977!2d24.01258837688439!3d49.83390793139556!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473add7b39922a4d%3A0x86b033a39e94602d!2z0LLRg9C7LiDQodGC0LXQv9Cw0L3QsCDQkdCw0L3QtNC10YDQuCwgMTIsINCb0YzQstGW0LIsINCb0YzQstGW0LLRgdC60LAg0L7QsdC70LDRgdGC0YwsIDc5MDAw!5e0!3m2!1suk!2sua!4v1710000000000!5m2!1suk!2sua" 
+                            src="https://maps.google.com/maps?q=49.833908,24.015163+(Lux%20Rent%20%E2%80%94%20%D0%B2%D1%83%D0%BB.%20%D0%A1%D1%82%D0%B5%D0%BF%D0%B0%D0%BD%D0%B0%20%D0%91%D0%B0%D0%BD%D0%B4%D0%B5%D1%80%D0%B8,%2012)&hl=uk&z=16&output=embed" 
                             title="Інтерактивна Google Карта локації Lux Rent у Львові (вул. Степана Бандери, 12)"
                             loading="lazy"
                             class="w-full h-full min-h-[350px] border-0 grayscale contrast-125 invert-[0.9]"
@@ -753,8 +887,9 @@
     <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
 
-    <!-- Ініціалізація плагінів та валідація форми -->
+    <!-- Ініціалізація плагінів, віджета калькулятора та валідація форми -->
     <script src="./assets/js/plugins.js" defer></script>
+    <script src="./assets/js/widget.js" defer></script>
     <script src="./assets/js/validation.js" defer></script>
 
 </body>

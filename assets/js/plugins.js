@@ -1,4 +1,25 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // 0. Перемикання світлої та темної теми (із збереженням у localStorage)
+  const themeToggleBtn = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  const htmlElement = document.documentElement;
+
+  if (localStorage.getItem('luxrent-theme') === 'light') {
+    htmlElement.classList.add('light-theme');
+    if (themeIcon) themeIcon.classList.replace('fa-sun', 'fa-moon');
+  }
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const isLight = htmlElement.classList.toggle('light-theme');
+      localStorage.setItem('luxrent-theme', isLight ? 'light' : 'dark');
+
+      if (themeIcon) {
+        themeIcon.classList.toggle('fa-sun', !isLight);
+        themeIcon.classList.toggle('fa-moon', isLight);
+      }
+    });
+  }
   // 1. Ініціалізація Typed.js у головній Hero-секції
   if (document.getElementById('typed-text')) {
     new Typed('#typed-text', {
