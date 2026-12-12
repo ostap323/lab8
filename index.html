@@ -57,7 +57,7 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
     </noscript>
 
-    <!-- Стилі перемикання на світлу тему, банера та логотипа -->
+    <!-- Стилі перемикання на світлу тему, банера, логотипа та слайдера -->
     <style>
         /* Базовий темний Hero-банер */
         .hero-banner {
@@ -122,6 +122,38 @@
         html.light-theme #contacts iframe {
             filter: none !important;
         }
+
+        /* Виправлення позиціонування стрілок у слайдері відгуків, щоб не накладалися на текст */
+        .reviews-swiper {
+            padding-left: 3.25rem !important;
+            padding-right: 3.25rem !important;
+        }
+        .reviews-swiper .swiper-button-prev {
+            left: 0.25rem !important;
+            width: 40px;
+            height: 40px;
+            background: rgba(30, 34, 40, 0.92);
+            border: 1px solid #2A2F37;
+            border-radius: 9999px;
+        }
+        .reviews-swiper .swiper-button-next {
+            right: 0.25rem !important;
+            width: 40px;
+            height: 40px;
+            background: rgba(30, 34, 40, 0.92);
+            border: 1px solid #2A2F37;
+            border-radius: 9999px;
+        }
+        .reviews-swiper .swiper-button-prev::after,
+        .reviews-swiper .swiper-button-next::after {
+            font-size: 1rem !important;
+            font-weight: 800;
+        }
+        html.light-theme .reviews-swiper .swiper-button-prev,
+        html.light-theme .reviews-swiper .swiper-button-next {
+            background: #FFFFFF;
+            border-color: #D1D5DB;
+        }
     </style>
 </head>
 <body class="bg-[#0D0F12] text-[#F5F7FA] font-['Plus_Jakarta_Sans',sans-serif] antialiased">
@@ -137,6 +169,7 @@
             <!-- Navigation Desktop -->
             <nav aria-label="Головна навігація" class="hidden md:flex items-center gap-6 lg:gap-8">
                 <a href="#catalog" class="text-sm font-medium text-[#A0AAB5] hover:text-[#D4AF37] transition-colors">Автопарк</a>
+                <a href="#drivers" class="text-sm font-medium text-[#A0AAB5] hover:text-[#D4AF37] transition-colors">Водії</a>
                 <a href="#gallery" class="text-sm font-medium text-[#A0AAB5] hover:text-[#D4AF37] transition-colors">Галерея</a>
                 <a href="#reviews" class="text-sm font-medium text-[#A0AAB5] hover:text-[#D4AF37] transition-colors">Відгуки</a>
                 <a href="#calculator" class="text-sm font-medium text-[#A0AAB5] hover:text-[#D4AF37] transition-colors">Калькулятор</a>
@@ -372,8 +405,112 @@
             </div>
         </section>
 
+        <!-- ==================== DRIVERS SECTION (CHAUFFEURS) ==================== -->
+        <section class="py-16 md:py-24 bg-[#0D0F12] border-t border-[#2A2F37]" id="drivers">
+            <div class="mx-auto max-w-[1200px] px-4">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase text-[#D4AF37] tracking-wider">VIP-супровід</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-white mt-2">
+                        Професійні персональні водії
+                    </h2>
+                    <p class="text-[#A0AAB5] text-sm mt-3">
+                        Орендуйте суперкар із досвідченим шофером для ділових зустрічей, весільних кортежів або трансферу без застави за авто
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Водій 1 -->
+                    <article class="bg-[#1E2228] rounded-xl border border-[#2A2F37] p-6 flex flex-col justify-between hover:border-[#D4AF37] transition-all duration-300 hover:-translate-y-1">
+                        <div>
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-16 h-16 rounded-full bg-[#D4AF37]/15 border-2 border-[#D4AF37] flex items-center justify-center text-[#D4AF37] font-extrabold text-xl shrink-0" aria-hidden="true">
+                                    ОМ
+                                </div>
+                                <div>
+                                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#D4AF37] mb-0.5">Старший шофер</span>
+                                    <h3 class="text-lg font-bold text-white">Олександр Мельник</h3>
+                                    <p class="text-xs text-[#A0AAB5]">Стаж водіння: 14 років</p>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#A0AAB5] leading-relaxed mb-5">
+                                Сертифікований інструктор контраварійного водіння. Спеціалізується на супроводі VIP-делегацій, ділових поїздках та кортежах на Rolls-Royce і Aston Martin.
+                            </p>
+                            <div class="flex flex-wrap gap-2 text-xs text-[#A0AAB5] mb-6">
+                                <span class="px-2.5 py-1 rounded-md bg-[#15181C] border border-[#2A2F37]"><i class="fa-solid fa-language text-[#D4AF37] mr-1" aria-hidden="true"></i> UA / EN / PL</span>
+                                <span class="px-2.5 py-1 rounded-md bg-[#15181C] border border-[#2A2F37]"><i class="fa-solid fa-star text-[#D4AF37] mr-1" aria-hidden="true"></i> Рейтинг 5.0</span>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-[#2A2F37] flex items-center justify-between">
+                            <div class="text-lg font-extrabold text-[#D4AF37]">+40$ <span class="text-xs text-[#A0AAB5] font-normal">/ год</span></div>
+                            <button type="button" data-driver="40" class="select-driver-btn inline-flex items-center justify-center px-4 py-2 rounded-lg border border-[#D4AF37] text-[#D4AF37] text-xs font-bold hover:bg-[#D4AF37] hover:text-[#0D0F12] transition-colors min-h-[44px] cursor-pointer">
+                                Замовити з водієм
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Водій 2 -->
+                    <article class="bg-[#1E2228] rounded-xl border border-[#2A2F37] p-6 flex flex-col justify-between hover:border-[#D4AF37] transition-all duration-300 hover:-translate-y-1">
+                        <div>
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-16 h-16 rounded-full bg-[#D4AF37]/15 border-2 border-[#D4AF37] flex items-center justify-center text-[#D4AF37] font-extrabold text-xl shrink-0" aria-hidden="true">
+                                    ДК
+                                </div>
+                                <div>
+                                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#D4AF37] mb-0.5">Пілот-експерт</span>
+                                    <h3 class="text-lg font-bold text-white">Дмитро Коваленко</h3>
+                                    <p class="text-xs text-[#A0AAB5]">Стаж водіння: 11 років</p>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#A0AAB5] leading-relaxed mb-5">
+                                Досвідчений пілот спорткарів із трековою підготовкою. Ідеальний вибір для динамічних прогулянок Львовом, подачі авто на локації зйомок та фотосесій.
+                            </p>
+                            <div class="flex flex-wrap gap-2 text-xs text-[#A0AAB5] mb-6">
+                                <span class="px-2.5 py-1 rounded-md bg-[#15181C] border border-[#2A2F37]"><i class="fa-solid fa-language text-[#D4AF37] mr-1" aria-hidden="true"></i> UA / EN</span>
+                                <span class="px-2.5 py-1 rounded-md bg-[#15181C] border border-[#2A2F37]"><i class="fa-solid fa-star text-[#D4AF37] mr-1" aria-hidden="true"></i> Рейтинг 4.9</span>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-[#2A2F37] flex items-center justify-between">
+                            <div class="text-lg font-extrabold text-[#D4AF37]">+35$ <span class="text-xs text-[#A0AAB5] font-normal">/ год</span></div>
+                            <button type="button" data-driver="35-dk" class="select-driver-btn inline-flex items-center justify-center px-4 py-2 rounded-lg border border-[#D4AF37] text-[#D4AF37] text-xs font-bold hover:bg-[#D4AF37] hover:text-[#0D0F12] transition-colors min-h-[44px] cursor-pointer">
+                                Замовити з водієм
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Водій 3 -->
+                    <article class="bg-[#1E2228] rounded-xl border border-[#2A2F37] p-6 flex flex-col justify-between hover:border-[#D4AF37] transition-all duration-300 hover:-translate-y-1">
+                        <div>
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-16 h-16 rounded-full bg-[#D4AF37]/15 border-2 border-[#D4AF37] flex items-center justify-center text-[#D4AF37] font-extrabold text-xl shrink-0" aria-hidden="true">
+                                    ІБ
+                                </div>
+                                <div>
+                                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#D4AF37] mb-0.5">Консьєрж-водій</span>
+                                    <h3 class="text-lg font-bold text-white">Ірина Бойко</h3>
+                                    <p class="text-xs text-[#A0AAB5]">Стаж водіння: 9 років</p>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#A0AAB5] leading-relaxed mb-5">
+                                Персональний консьєрж-водій для урочистих подій, зустрічей в аеропорту та весільних церемоній. Бездоганний дрес-код, пунктуальність та знання преміальних маршрутів.
+                            </p>
+                            <div class="flex flex-wrap gap-2 text-xs text-[#A0AAB5] mb-6">
+                                <span class="px-2.5 py-1 rounded-md bg-[#15181C] border border-[#2A2F37]"><i class="fa-solid fa-language text-[#D4AF37] mr-1" aria-hidden="true"></i> UA / EN / DE</span>
+                                <span class="px-2.5 py-1 rounded-md bg-[#15181C] border border-[#2A2F37]"><i class="fa-solid fa-star text-[#D4AF37] mr-1" aria-hidden="true"></i> Рейтинг 5.0</span>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-[#2A2F37] flex items-center justify-between">
+                            <div class="text-lg font-extrabold text-[#D4AF37]">+35$ <span class="text-xs text-[#A0AAB5] font-normal">/ год</span></div>
+                            <button type="button" data-driver="35-ib" class="select-driver-btn inline-flex items-center justify-center px-4 py-2 rounded-lg border border-[#D4AF37] text-[#D4AF37] text-xs font-bold hover:bg-[#D4AF37] hover:text-[#0D0F12] transition-colors min-h-[44px] cursor-pointer">
+                                Замовити з водієм
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <!-- ==================== GALLERY SECTION (FANCYBOX v5) ==================== -->
-        <section id="gallery" class="py-16 md:py-24 bg-[#0D0F12] border-t border-[#2A2F37]">
+        <section id="gallery" class="py-16 md:py-24 bg-[#1E2228]/40 border-t border-[#2A2F37]">
             <div class="mx-auto max-w-[1200px] px-4">
                 <div class="text-center max-w-2xl mx-auto mb-12">
                     <span class="text-xs font-bold uppercase text-[#D4AF37] tracking-wider">Візуальна естетика</span>
@@ -410,7 +547,7 @@
         </section>
 
         <!-- ==================== REVIEWS SLIDER SECTION (SWIPER.JS v11) ==================== -->
-        <section id="reviews" class="py-16 md:py-24 bg-[#1E2228]/40 border-t border-[#2A2F37]">
+        <section id="reviews" class="py-16 md:py-24 bg-[#0D0F12] border-t border-[#2A2F37]">
             <div class="mx-auto max-w-[1200px] px-4">
                 <div class="text-center max-w-2xl mx-auto mb-12">
                     <span class="text-xs font-bold uppercase text-[#D4AF37] tracking-wider">Довіра клієнтів</span>
@@ -490,7 +627,7 @@
         </section>
 
         <!-- ==================== MEDIA INTEGRATION: EMBEDDED YOUTUBE VIDEO ==================== -->
-        <section class="py-16 md:py-24 bg-[#0D0F12]" id="video-review">
+        <section class="py-16 md:py-24 bg-[#1E2228]/40" id="video-review">
             <div class="mx-auto max-w-[1200px] px-4">
                 <div class="text-center max-w-2xl mx-auto mb-10">
                     <span class="text-xs font-bold uppercase text-[#D4AF37] tracking-wider">Чистий драйв та естетика</span>
@@ -519,14 +656,14 @@
         </section>
 
         <!-- ==================== RENTAL COST CALCULATOR SECTION ==================== -->
-        <section class="py-16 md:py-24 bg-[#1E2228]/40" id="calculator">
+        <section class="py-16 md:py-24 bg-[#0D0F12]" id="calculator">
             <div class="mx-auto max-w-[1200px] px-4">
                 <div class="max-w-3xl mx-auto bg-[#1E2228] rounded-2xl border border-[#2A2F37] p-6 md:p-10 shadow-2xl">
                     <h2 class="text-2xl md:text-3xl font-extrabold text-center text-white mb-2">
                         Калькулятор вартості в реальному часі
                     </h2>
                     <p class="text-center text-[#A0AAB5] text-sm mb-8">
-                        Обирайте формат, тривалість, страховку та модель суперкара — вартість оновлюється миттєво
+                        Обирайте формат, тривалість, водія, страховку та модель суперкара — вартість оновлюється миттєво
                     </p>
 
                     <form id="rentalCalculatorForm" novalidate class="space-y-6">
@@ -559,6 +696,17 @@
                                 <option value="180" data-name="McLaren 720S Spider">McLaren 720S Spider (180$/год)</option>
                                 <option value="200" data-name="Rolls-Royce Ghost Extended">Rolls-Royce Ghost Extended (200$/год)</option>
                                 <option value="160" data-name="Aston Martin DB11 V12">Aston Martin DB11 V12 (160$/год)</option>
+                            </select>
+                        </div>
+
+                        <!-- 2.1. Персональний водій (Select) -->
+                        <div>
+                            <label for="driver-select" class="block text-xs font-bold uppercase text-[#D4AF37] mb-2">Персональний водій (опціонально)</label>
+                            <select id="driver-select" class="w-full bg-[#15181C] border border-[#2A2F37] rounded-lg p-3.5 text-white text-sm focus:border-[#D4AF37] focus:outline-none">
+                                <option value="0" data-rate="0" data-driver-name="Без водія (Self-Drive)">Без водія — керую самостійно (0$/год)</option>
+                                <option value="40" data-rate="40" data-driver-name="Олександр Мельник">Олександр Мельник (+40$/год)</option>
+                                <option value="35-dk" data-rate="35" data-driver-name="Дмитро Коваленко">Дмитро Коваленко (+35$/год)</option>
+                                <option value="35-ib" data-rate="35" data-driver-name="Ірина Бойко">Ірина Бойко (+35$/год)</option>
                             </select>
                         </div>
 
@@ -633,6 +781,10 @@
                                 <span id="rent-subtotal">600 $</span>
                             </div>
                             <div class="flex justify-between text-[#A0AAB5]">
+                                <span id="driver-breakdown-label">Послуги водія (Без водія)</span>
+                                <span id="driver-subtotal">0 $</span>
+                            </div>
+                            <div class="flex justify-between text-[#A0AAB5]">
                                 <span>Страхування</span>
                                 <span id="insurance-subtotal">120 $</span>
                             </div>
@@ -649,7 +801,7 @@
                         <button
                             type="submit"
                             id="calcSubmitBtn"
-                            class="w-full py-4 rounded-lg bg-[#D4AF37] text-[#0D0F12] font-extrabold text-base uppercase tracking-wider hover:bg-[#F0C43B] transition-all shadow-lg min-h-[44px] disabled:opacity-50 disabled:cursor-not-allowed"
+                            class="w-full py-4 rounded-lg bg-[#D4AF37] text-[#0D0F12] font-extrabold text-base uppercase tracking-wider hover:bg-[#F0C43B] transition-all shadow-lg min-h-[44px] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                         >
                             Забронювати зараз
                         </button>
@@ -659,7 +811,7 @@
         </section>
 
         <!-- ==================== MEDIA INTEGRATION: EMBEDDED GOOGLE MAPS & CONTACTS ==================== -->
-        <section class="py-16 md:py-24 bg-[#0D0F12]" id="contacts">
+        <section class="py-16 md:py-24 bg-[#1E2228]/40" id="contacts">
             <div class="mx-auto max-w-[1200px] px-4">
                 <div class="text-center max-w-2xl mx-auto mb-12">
                     <span class="text-xs font-bold uppercase text-[#D4AF37] tracking-wider">Шоурум у Львові</span>
@@ -867,6 +1019,88 @@
                 </button>
             </div>
         </div>
+
+        <!-- Модальне вікно оформлення бронювання з калькулятора (ПІБ та Телефон) -->
+        <div
+            id="bookingModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="bookingModalTitle"
+            class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+        >
+            <div class="bg-[#16191E] border border-[#D4AF37]/50 rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+                <button
+                    type="button"
+                    id="closeBookingModalBtn"
+                    aria-label="Закрити вікно бронювання"
+                    class="absolute top-4 right-4 w-10 h-10 rounded-lg border border-[#2A2F37] text-[#A0AAB5] hover:text-white hover:border-[#D4AF37] flex items-center justify-center cursor-pointer"
+                >
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+
+                <span class="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">Миттєве бронювання</span>
+                <h3 id="bookingModalTitle" class="text-xl font-extrabold text-white mt-1">Підтвердження замовлення</h3>
+
+                <!-- Зведення з калькулятора -->
+                <div class="mt-4 p-3.5 rounded-xl bg-[#0D0F12] border border-[#2A2F37] text-xs space-y-1.5">
+                    <div class="flex justify-between">
+                        <span class="text-[#A0AAB5]">Обране авто:</span>
+                        <span id="summaryCarName" class="font-bold text-white">Lamborghini Huracán Evo</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-[#A0AAB5]">Водій:</span>
+                        <span id="summaryDriverName" class="font-semibold text-white">Без водія (Self-Drive)</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-[#A0AAB5]">Тривалість:</span>
+                        <span id="summaryDuration" class="font-semibold text-white">4 год</span>
+                    </div>
+                    <div class="flex justify-between pt-1.5 border-t border-[#2A2F37]">
+                        <span class="text-[#A0AAB5]">До сплати:</span>
+                        <span id="summaryTotalPrice" class="font-extrabold text-[#D4AF37] text-sm">720 $</span>
+                    </div>
+                </div>
+
+                <!-- Форма введення ПІБ та телефону -->
+                <form id="quickBookingForm" novalidate class="mt-5 space-y-4">
+                    <div>
+                        <label for="bookingFullName" class="block text-xs font-bold uppercase text-[#D4AF37] mb-1.5">
+                            Прізвище, ім'я та по батькові (ПІБ) <span aria-hidden="true">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="bookingFullName"
+                            required
+                            placeholder="Ковальчук Максим Ігорович"
+                            class="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-[#0D0F12] border border-gray-700 text-white text-sm placeholder-gray-500 focus:border-[#D4AF37] focus:outline-none"
+                        >
+                        <p id="bookingNameError" role="alert" class="hidden mt-1 text-xs text-red-400"></p>
+                    </div>
+
+                    <div>
+                        <label for="bookingPhone" class="block text-xs font-bold uppercase text-[#D4AF37] mb-1.5">
+                            Номер телефону <span aria-hidden="true">*</span>
+                        </label>
+                        <input
+                            type="tel"
+                            id="bookingPhone"
+                            inputmode="tel"
+                            required
+                            placeholder="+380671234567"
+                            class="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-[#0D0F12] border border-gray-700 text-white text-sm placeholder-gray-500 focus:border-[#D4AF37] focus:outline-none"
+                        >
+                        <p id="bookingPhoneError" role="alert" class="hidden mt-1 text-xs text-red-400"></p>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="w-full min-h-[48px] mt-2 px-5 py-3 rounded-xl bg-[#D4AF37] text-[#0D0F12] font-extrabold text-sm uppercase tracking-wider hover:bg-[#F0C43B] transition-all cursor-pointer"
+                    >
+                        Підтвердити бронювання
+                    </button>
+                </form>
+            </div>
+        </div>
     </main>
 
     <!-- ==================== FOOTER SECTION ==================== -->
@@ -880,6 +1114,7 @@
                 <h3 class="text-[#D4AF37] font-bold text-sm uppercase tracking-wider mb-4">Навігація</h3>
                 <ul class="space-y-2 text-sm text-[#A0AAB5]">
                     <li><a href="#catalog" class="hover:text-[#D4AF37] transition-colors">Автопарк</a></li>
+                    <li><a href="#drivers" class="hover:text-[#D4AF37] transition-colors">Водії</a></li>
                     <li><a href="#gallery" class="hover:text-[#D4AF37] transition-colors">Галерея</a></li>
                     <li><a href="#reviews" class="hover:text-[#D4AF37] transition-colors">Відгуки</a></li>
                     <li><a href="#calculator" class="hover:text-[#D4AF37] transition-colors">Калькулятор</a></li>
@@ -909,6 +1144,145 @@
     <script src="./assets/js/plugins.js" defer></script>
     <script src="./assets/js/widget.js" defer></script>
     <script src="./assets/js/validation.js" defer></script>
+
+    <!-- Синхронізація вибору водія, перерахунку вартості та модального вікна бронювання (ПІБ і Телефон) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const calcForm = document.getElementById('rentalCalculatorForm');
+            const bookingModal = document.getElementById('bookingModal');
+            const closeBookingBtn = document.getElementById('closeBookingModalBtn');
+            const quickBookingForm = document.getElementById('quickBookingForm');
+
+            const driverSelect = document.getElementById('driver-select');
+            const durationInput = document.getElementById('rent-duration');
+            const carSelect = document.getElementById('car-model');
+            const deliveryCheckbox = document.getElementById('delivery-option');
+            const formatRadios = document.querySelectorAll('input[name="rentFormat"]');
+            const insuranceRadios = document.querySelectorAll('input[name="insurancePackage"]');
+
+            function recalculateWithDriver() {
+                if (!driverSelect || !durationInput || !carSelect) return;
+
+                const hoursRaw = parseInt(durationInput.value, 10) || 1;
+                const isDaily = document.querySelector('input[name="rentFormat"]:checked')?.value === 'daily';
+                const totalHours = isDaily ? hoursRaw * 24 : hoursRaw;
+
+                const carRate = parseFloat(carSelect.value) || 0;
+                const discount = isDaily ? 0.8 : 1;
+                const rentCost = Math.round(carRate * totalHours * discount);
+
+                const selectedDriver = driverSelect.options[driverSelect.selectedIndex];
+                const driverRate = parseFloat(selectedDriver.getAttribute('data-rate')) || 0;
+                const driverName = selectedDriver.getAttribute('data-driver-name') || 'Без водія';
+                const driverCost = Math.round(driverRate * totalHours);
+
+                const insuranceCost = parseFloat(document.querySelector('input[name="insurancePackage"]:checked')?.value) || 0;
+                const deliveryCost = deliveryCheckbox?.checked ? 50 : 0;
+
+                const total = rentCost + driverCost + insuranceCost + deliveryCost;
+
+                const driverLabel = document.getElementById('driver-breakdown-label');
+                const driverSub = document.getElementById('driver-subtotal');
+                const totalEl = document.getElementById('total-price');
+
+                if (driverLabel) driverLabel.textContent = `Послуги водія (${driverName})`;
+                if (driverSub) driverSub.textContent = `${driverCost} $`;
+                if (totalEl) totalEl.textContent = `${total} $`;
+            }
+
+            // Клік по кнопці "Замовити з водієм" на картці шофера
+            document.querySelectorAll('.select-driver-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const driverVal = btn.getAttribute('data-driver');
+                    if (driverSelect && driverVal) {
+                        driverSelect.value = driverVal;
+                        recalculateWithDriver();
+                    }
+                    document.getElementById('calculator')?.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            // Перерахунок при зміні будь-якого параметра калькулятора
+            [driverSelect, durationInput, carSelect, deliveryCheckbox].forEach((el) => {
+                el?.addEventListener('input', () => setTimeout(recalculateWithDriver, 0));
+                el?.addEventListener('change', () => setTimeout(recalculateWithDriver, 0));
+            });
+            formatRadios.forEach((r) => r.addEventListener('change', () => setTimeout(recalculateWithDriver, 0)));
+            insuranceRadios.forEach((r) => r.addEventListener('change', () => setTimeout(recalculateWithDriver, 0)));
+
+            // Відкриття модального вікна підтвердження бронювання з ПІБ та телефоном
+            if (calcForm && bookingModal) {
+                calcForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    if (durationInput && durationInput.getAttribute('aria-invalid') === 'true') return;
+
+                    recalculateWithDriver();
+
+                    const selectedCar = carSelect.options[carSelect.selectedIndex];
+                    const carName = selectedCar.getAttribute('data-name') || selectedCar.text;
+                    const selectedDriver = driverSelect.options[driverSelect.selectedIndex];
+                    const driverName = selectedDriver.getAttribute('data-driver-name') || 'Без водія (Self-Drive)';
+                    const breakdownText = document.getElementById('rent-breakdown-label')?.textContent || '';
+                    const totalPrice = document.getElementById('total-price')?.textContent || '';
+
+                    document.getElementById('summaryCarName').textContent = carName;
+                    document.getElementById('summaryDriverName').textContent = driverName;
+                    document.getElementById('summaryDuration').textContent = breakdownText.replace('Оренда ', '');
+                    document.getElementById('summaryTotalPrice').textContent = totalPrice;
+
+                    bookingModal.classList.remove('hidden');
+                    document.getElementById('bookingFullName').focus();
+                });
+
+                const closeModal = () => bookingModal.classList.add('hidden');
+                closeBookingBtn.addEventListener('click', closeModal);
+                bookingModal.addEventListener('click', (e) => {
+                    if (e.target === bookingModal) closeModal();
+                });
+
+                quickBookingForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const fullName = document.getElementById('bookingFullName');
+                    const phone = document.getElementById('bookingPhone');
+                    const nameErr = document.getElementById('bookingNameError');
+                    const phoneErr = document.getElementById('bookingPhoneError');
+
+                    let isValid = true;
+                    if (fullName.value.trim().length < 5) {
+                        nameErr.textContent = 'Введіть коректне ПІБ (мінімум 5 символів)';
+                        nameErr.classList.remove('hidden');
+                        isValid = false;
+                    } else {
+                        nameErr.classList.add('hidden');
+                    }
+
+                    if (!/^\+?380\d{9}$/.test(phone.value.replace(/[\s()-]/g, ''))) {
+                        phoneErr.textContent = 'Введіть номер у форматі +380XXXXXXXXX';
+                        phoneErr.classList.remove('hidden');
+                        isValid = false;
+                    } else {
+                        phoneErr.classList.add('hidden');
+                    }
+
+                    if (!isValid) return;
+
+                    closeModal();
+                    quickBookingForm.reset();
+
+                    const successModal = document.getElementById('successModal');
+                    const modalTitle = document.getElementById('modalTitle');
+                    const modalDesc = document.getElementById('modalDesc');
+                    if (successModal && modalTitle && modalDesc) {
+                        modalTitle.textContent = 'Автомобіль заброньовано!';
+                        modalDesc.textContent = `Дякуємо, ${fullName.value.trim()}! Ваше бронювання прийнято. Менеджер Lux Rent зателефонує за номером ${phone.value.trim()} протягом 2 хвилин.`;
+                        successModal.classList.remove('hidden');
+                    }
+                });
+            }
+
+            setTimeout(recalculateWithDriver, 50);
+        });
+    </script>
 
 </body>
 </html>
